@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AuViScan">
+  <rect width="64" height="64" rx="14" fill="#070a0e"/>
+  <g transform="translate(14 14) scale(1.5)" fill="none" stroke="#06b6d4" stroke-width="1.5" stroke-linecap="round">
+    <rect x="2" y="2" width="20" height="20" rx="2.5"/>
+    <path d="M2 12h6M16 12h6"/>
+    <circle cx="12" cy="12" r="2.5" fill="#06b6d4" stroke="none"/>
+    <path d="M12 4v4M12 16v4" opacity="0.5"/>
+  </g>
+</svg>

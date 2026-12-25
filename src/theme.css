@@ -1,0 +1,336 @@
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500;1,6..72,600&family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap');
+@import "tailwindcss";
+/* safe-area utilities are Muse-shell specific; bottom-safe-offset-5 is defined below for the public site */
+
+@theme {
+  --text-xs: 12px; --text-xs--line-height: 16px;
+  --text-sm: 14px; --text-sm--line-height: 20px;
+  --text-base: 16px; --text-base--line-height: 24px;
+  --text-lg: 18px; --text-lg--line-height: 28px;
+  --text-xl: 20px; --text-xl--line-height: 28px;
+  --text-2xl: 24px; --text-2xl--line-height: 32px;
+  --text-3xl: 30px; --text-3xl--line-height: 36px;
+  --text-4xl: 36px; --text-4xl--line-height: 40px;
+  --text-5xl: 48px; --text-5xl--line-height: 52px;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Public Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* Light is the default identity: warm white, deep brown ink, royal-blue actions. */
+:root {
+  color-scheme: light;
+  --bg: #faf7f1;
+  --surface: #ffffff;
+  --surface2: #f4eee3;
+  --text: #2a1b0e;
+  --dim: #71604a; /* 5.2:1+ on every light surface (WCAG AA) */
+  --border: #e6dac6;
+  --border-strong: #d3c2a4;
+  --accent: #1e4fd8;
+  --accent-hover: #1a44bd;
+  --accent-deep: #1a44bd;
+  --accent-tint: #e4ebfd;
+  --accent-shadow: rgba(30, 79, 216, .30);
+  --on-accent: #ffffff;
+  --brown: #6b4226;
+  --brown-panel: #2e1d10;
+  --brown-panel-text: #f7efe2;
+  --amber: #855a0a; /* 5.3:1 on amber tint (WCAG AA) */
+  --amber-tint: #faf0d7;
+  --radius: 14px;
+  --space-surface: var(--surface); --space-surface-alt: var(--surface2);
+  --space-muted: var(--dim); --space-border: var(--border); --space-accent: var(--accent);
+  --monogram-bg: #efe0c8;
+  --monogram-ring: rgba(107,66,38,.30);
+  --logo-tile-bg: #ffffff;
+  --card-shadow: 0 14px 34px -16px rgba(74, 47, 22, .30);
+  --panel-shadow: 0 1px 2px rgba(74, 47, 22, .05), 0 10px 28px -18px rgba(74, 47, 22, .22);
+  --hero-wash: radial-gradient(58rem 26rem at 82% -6rem, rgba(30,79,216,.10), transparent 62%);
+  --ledger-rule: rgba(107,66,38,.09);
+}
+/* Dark: a tonal sibling of light, not an inversion — warm deep-brown ground
+   (never near-black), gentle surface steps, soft cream ink, a desaturated
+   royal blue, and hairlines/ledger rules kept quiet so toggling from light
+   settles instead of flashing. All text pairs measured ≥4.5:1 (body text
+   11–14:1, dim 7–8.6:1, white on accent 4.7:1). */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #251a10;
+  --surface: #2e2115;
+  --surface2: #382a1b;
+  --text: #f1e6d2;
+  --dim: #c9b696;
+  --border: rgba(241,230,210,.13);
+  --border-strong: rgba(241,230,210,.27);
+  --accent: #3d70d6;
+  --accent-hover: #3563c2;
+  --accent-deep: #a9c3f2;
+  --accent-tint: rgba(120,155,225,.16);
+  --accent-shadow: rgba(61, 112, 214, .30);
+  --on-accent: #ffffff;
+  --brown: #dda97a;
+  --brown-panel: #1e140c;
+  --brown-panel-text: #f3e9d7;
+  --amber: #eac078;
+  --amber-tint: rgba(234,192,120,.12);
+  --monogram-bg: #3d2c1a;
+  --monogram-ring: rgba(221,169,122,.32);
+  /* Warm cream backing (not stark white) so transparent/dark logo marks
+     stay legible on dark surfaces without glowing. */
+  --logo-tile-bg: #f4ecdc;
+  --card-shadow: 0 14px 32px -16px rgba(12, 7, 3, .50);
+  --panel-shadow: 0 1px 2px rgba(12, 7, 3, .25), 0 10px 26px -18px rgba(12, 7, 3, .42);
+  --hero-wash: radial-gradient(58rem 26rem at 82% -6rem, rgba(110,150,225,.11), transparent 62%);
+  --ledger-rule: rgba(241,230,210,.055);
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; /* 44px touch target floor */ }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-sans); background: var(--bg); color: var(--text);
+    line-height: 1.55;
+    /* No tap flash / stray highlight on touch — the bug the user flagged. */
+    -webkit-tap-highlight-color: transparent;
+  }
+  ::selection { background: var(--accent); color: #fff; }
+  /* Themed scrollbar (desktop) */
+  * { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong); border-radius: 999px;
+    border: 2px solid var(--bg); background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent); border: 2px solid var(--bg); background-clip: padding-box; }
+}
+.font-serif-d { font-family: var(--font-serif); font-optical-sizing: auto; font-variant-numeric: tabular-nums lining-nums; }
+.display-serif { letter-spacing: -0.018em; }
+.font-mono-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums lining-nums; }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+/* One colour for every rank numeral — podium and leaderboard alike.
+   No special-cased #1; rank is carried by size and position. */
+.rank-num { color: var(--accent-deep); font-variant-numeric: tabular-nums lining-nums; }
+.panel { box-shadow: var(--panel-shadow); }
+.kicker { font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+.rule-double { border-top: 3px solid var(--text); position: relative; }
+.rule-double::after { content: ""; position: absolute; top: 2px; left: 0; right: 0; border-top: 1px solid var(--text); }
+.hero-wash { background-image: var(--hero-wash); background-repeat: no-repeat; }
+
+/* Theme toggle: brief colour crossfade across the whole page, then removed
+   so it never interferes with hover transitions. */
+html.theme-animating *, html.theme-animating *::before, html.theme-animating *::after {
+  transition: background-color .3s ease, border-color .3s ease, color .3s ease,
+    fill .3s ease, stroke .3s ease, box-shadow .3s ease !important;
+}
+
+/* Brand lockup: mark settles with a slight lift when its link is hovered. */
+.brand-mark { transition: transform .28s cubic-bezier(.22,.9,.3,1); }
+.brand-link:hover .brand-mark, .brand-link:focus-visible .brand-mark { transform: translateY(-1.5px) rotate(-2deg); }
+
+.btn-primary {
+  background: var(--accent); color: var(--on-accent); border: 1px solid transparent;
+  box-shadow: 0 6px 18px -8px var(--accent-shadow);
+  transition: background .18s ease, transform .18s cubic-bezier(.22,.9,.3,1), box-shadow .18s ease;
+}
+.btn-primary:hover {
+  background: var(--accent-hover); transform: translateY(-1px);
+  box-shadow: 0 10px 22px -8px var(--accent-shadow);
+}
+.btn-primary:active { transform: translateY(0) scale(.98); box-shadow: 0 4px 12px -8px var(--accent-shadow); }
+.btn-primary .btn-arrow { transition: transform .22s cubic-bezier(.22,.9,.3,1); }
+.btn-primary:hover .btn-arrow { transform: translateX(3px); }
+.btn-outline {
+  border: 1px solid var(--border-strong); color: var(--text); background: transparent;
+  transition: border-color .18s ease, background .18s ease, transform .18s cubic-bezier(.22,.9,.3,1);
+}
+.btn-outline:hover { border-color: var(--accent); background: var(--accent-tint); transform: translateY(-1px); }
+.btn-outline:active { transform: translateY(0) scale(.98); }
+.btn-outline .btn-arrow { transition: transform .22s cubic-bezier(.22,.9,.3,1); }
+.btn-outline:hover .btn-arrow { transform: translateX(3px); }
+
+.logo-tile {
+  aspect-ratio: 1 / 1;
+  background: var(--logo-tile-bg); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
+  transition: transform .28s cubic-bezier(.22,.9,.3,1), border-color .2s ease;
+}
+.logo-tile img { width: 100%; height: 100%; object-fit: contain; padding: 5px; }
+.monogram {
+  /* Intentional fallback tile for the few products with no usable logo:
+     warm brown, inset ring, refined serif initials. */
+  background: var(--monogram-bg); border: 1px solid var(--border); color: var(--brown);
+  box-shadow: inset 0 0 0 3px var(--bg), inset 0 0 0 4px var(--monogram-ring);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  font-family: var(--font-serif); font-weight: 600; letter-spacing: .04em;
+  transition: transform .28s cubic-bezier(.22,.9,.3,1);
+}
+
+/* Leaderboard rows */
+.row-item {
+  transition: background .18s ease;
+  animation: rowIn .45s cubic-bezier(.22,.9,.3,1) both;
+}
+.row-item:hover, .row-item:focus-visible { background: var(--surface2); }
+.row-item:focus-visible { outline-offset: -2px; }
+.row-item:active { background: var(--accent-tint); }
+.row-item:hover .logo-tile, .row-item:hover .monogram,
+.row-item:focus-visible .logo-tile, .row-item:focus-visible .monogram { transform: scale(1.04); }
+.row-item .row-arrow { opacity: 0; transition: opacity .18s ease, transform .22s cubic-bezier(.22,.9,.3,1); transform: translateX(-4px); }
+.row-item:hover .row-arrow, .row-item:focus-visible .row-arrow { opacity: 1; transform: none; }
+.row-figure, .podium-figure, .row-name { transition: color .18s ease; }
+.row-item:hover .row-name, .row-item:focus-visible .row-name { color: var(--accent-deep); }
+.row-item:hover .row-figure, .row-item:focus-visible .row-figure,
+.podium-card:hover .podium-figure, .podium-card:focus-visible .podium-figure { color: var(--accent-deep); }
+.nav-arrow-l, .nav-arrow-r { transition: transform .22s cubic-bezier(.22,.9,.3,1); }
+.podium-card:hover .nav-arrow-l { transform: translateX(-3px); }
+.podium-card:hover .nav-arrow-r { transform: translateX(3px); }
+@keyframes rowIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Podium cards — one clean, consistent border for all three. No highlight
+   ring on #1 (that read as a bug); rank is carried by the numeral alone. */
+.podium-card {
+  box-shadow: var(--panel-shadow);
+  transition: transform .26s cubic-bezier(.22,.9,.3,1), border-color .2s ease,
+    background .2s ease, box-shadow .26s ease;
+}
+.podium-card:hover, .podium-card:focus-visible {
+  transform: translateY(-4px); border-color: var(--border-strong);
+  box-shadow: var(--card-shadow);
+}
+.podium-card:active { transform: translateY(-1px) scale(.995); }
+.podium-card:hover .logo-tile, .podium-card:hover .monogram { transform: scale(1.04) rotate(-1deg); }
+
+/* Scroll reveal: rise + settle, once, staggered via inline transition-delay.
+   Deliberately no opacity: below-fold controls must never be invisible. */
+.reveal {
+  transform: translateY(18px);
+  transition: transform .65s cubic-bezier(.22,.8,.3,1);
+  will-change: transform;
+}
+.reveal.is-visible { transform: none; will-change: auto; }
+
+/* Hero entrance on load */
+@keyframes heroIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.hero-in { animation: heroIn .7s cubic-bezier(.22,.9,.3,1) both; }
+
+/* Product page entrance on navigation */
+@keyframes pageIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.page-in { animation: pageIn .45s cubic-bezier(.22,.9,.3,1) both; }
+
+/* Modal + backdrop, in and out */
+@keyframes popIn { from { opacity: 0; transform: translateY(24px) scale(.985); } to { opacity: 1; transform: none; } }
+.modal-pop { animation: popIn .34s cubic-bezier(.22,.9,.3,1) both; }
+@keyframes popOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(16px) scale(.985); } }
+.modal-out { animation: popOut .22s ease both; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.fade-in { animation: fadeIn .22s ease both; }
+@keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+.fade-out { animation: fadeOut .22s ease both; }
+@keyframes skeletonPulse { 0%,100% { opacity: .5; } 50% { opacity: .95; } }
+.skeleton { animation: skeletonPulse 1.4s ease-in-out infinite; background: var(--surface2); }
+
+/* Slim scroll-progress line */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; height: 3px; z-index: 60; pointer-events: none;
+  background: var(--accent); border-radius: 0 999px 999px 0;
+  transition: width .08s linear;
+}
+
+/* Back-to-top (only rendered once scrolled, so it is never an invisible control) */
+@keyframes riseIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.back-to-top { animation: riseIn .3s cubic-bezier(.22,.9,.3,1) both; }
+
+select, input { outline: none; }
+select:focus-visible, input:focus-visible { border-color: var(--accent) !important; box-shadow: 0 0 0 3px var(--accent); }
+/* Accessible keyboard ring in blue on every interactive element;
+   no stray outline on mouse/touch focus. */
+button:focus, a:focus, select:focus, input:focus { outline: none; }
+button:focus-visible, a:focus-visible, [role="switch"]:focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 2px;
+}
+.row-item:focus-visible { outline-offset: -3px; }
+/* Touch: no 300ms delay / double-tap zoom on controls, pointer cursor on
+   everything clickable, immediate press feedback. */
+button, a, select, input, [role="switch"], .row-item, .podium-card { touch-action: manipulation; }
+button, select, [role="switch"], .row-item, .podium-card { cursor: pointer; }
+a:active { opacity: .82; }
+.row-item:active, .podium-card:active { transition-duration: .05s; }
+/* Skip-to-content: hidden until keyboard focus, then a clear blue pill. */
+.skip-link {
+  position: fixed; top: .75rem; left: .75rem; z-index: 100;
+  transform: translateY(-300%); opacity: 0;
+  background: var(--accent); color: var(--on-accent);
+  padding: .7rem 1.1rem; border-radius: 999px; font-weight: 700; font-size: 14px;
+  transition: transform .18s ease, opacity .18s ease;
+}
+.skip-link:focus-visible { transform: none; opacity: 1; outline: 3px solid var(--text); outline-offset: 2px; }
+/* Inline field error text (amber, AA contrast in both themes). */
+.field-error { color: var(--amber); }
+input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--amber) !important; }
+
+/* Provisional toggle switch */
+.toggle-track {
+  position: relative; flex-shrink: 0; width: 38px; height: 22px; border-radius: 999px;
+  background: var(--border-strong); transition: background .2s ease;
+}
+.toggle-track[data-on="true"] { background: var(--accent); }
+.toggle-thumb {
+  position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 999px;
+  background: #fff; box-shadow: 0 1px 3px rgba(42,27,14,.35);
+  transition: transform .22s cubic-bezier(.22,.9,.3,1);
+}
+.toggle-track[data-on="true"] .toggle-thumb { transform: translateX(16px); }
+
+/* ---- Signature: the ledger ----
+   Open Books Africa's one visual idea: the page is a ledger. The hero sits
+   on faint ruled lines with a royal-blue margin rule (the book's margin,
+   where folios live); revenue figures are ledger entries closed with a
+   double rule; podium ranks are folio numbers. Everything else stays quiet.
+   Radius scale by component: ledger surfaces 6px, panels 10px, logo tiles
+   12px (app-icon convention), actions/badges pill. */
+.ledger-hero {
+  position: relative;
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 27px, var(--ledger-rule) 27px, var(--ledger-rule) 28px);
+}
+.ledger-hero::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 7px;
+  background: linear-gradient(to right, var(--accent) 0 2px, transparent 2px 6px, var(--ledger-rule) 6px 7px);
+}
+.ledger-figure { border-bottom: 3px double var(--border-strong); padding-bottom: .3rem; }
+.folio { font-family: var(--font-serif); font-style: italic; color: var(--dim); }
+/* Custom select chrome: native arrow replaced with a quiet brown chevron. */
+select {
+  appearance: none; -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238a7358' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right .75rem center; background-size: 14px;
+}
+input[type="search"]::-webkit-search-cancel-button { display: none; }
+
+/* Maker badge variant picker + claim-type radio cards */
+.badge-option { transition: border-color .18s ease, box-shadow .18s ease, transform .18s cubic-bezier(.22,.9,.3,1); }
+.badge-option:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+.badge-option:active { transform: translateY(0) scale(.995); }
+.claim-option { transition: border-color .18s ease, background .18s ease, box-shadow .18s ease; }
+.claim-option:hover { border-color: var(--brown); }
+.claim-option:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .skeleton, .hero-in, .page-in, .row-item, .modal-pop, .modal-out, .fade-in, .fade-out, .back-to-top { animation: none !important; }
+  .reveal { transform: none; transition: none; }
+  .btn-primary, .btn-outline, .podium-card, .row-item, .logo-tile, .monogram, .brand-mark,
+  .toggle-track, .toggle-thumb, .back-to-top, .scroll-progress,
+  .row-figure, .podium-figure, .nav-arrow-l, .nav-arrow-r,
+  .btn-primary .btn-arrow, .btn-outline .btn-arrow, .row-item .row-arrow { transition: none !important; }
+  .badge-option, .claim-option { transition: none !important; }
+  .badge-option:hover { transform: none; }
+  .btn-primary:hover, .btn-outline:hover, .podium-card:hover,
+  .row-item:hover .logo-tile, .podium-card:hover .logo-tile, .brand-link:hover .brand-mark,
+  .podium-card:hover .nav-arrow-l, .podium-card:hover .nav-arrow-r { transform: none; }
+  html.theme-animating *, html.theme-animating *::before, html.theme-animating *::after { transition: none !important; }
+}
+
+.bottom-safe-offset-5 { bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); }
+.pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
