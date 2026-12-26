@@ -1,0 +1,27 @@
+name: Fetch images (one time)
+on:
+  push:
+    paths:
+      - ".github/workflows/fetch-images.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and unpack images
+        run: |
+          curl -fsSL "https://muse.ai/files/1535812396282508/1542754875587194/cqfvzk2vgbvykppnxuo5d12d/open-books-africa-images-upload.zip" -o /tmp/images.zip
+          unzip -o /tmp/images.zip
+          rm .github/workflows/fetch-images.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          echo "PNG count: $(find . -name '*.png' | wc -l)"
+      - name: Commit images
+        run: |
+          git config user.name "Daniel Fuster"
+          git config user.email "danielfuster504@gmail.com"
+          git add -A
+          git commit -m "Add product logos, OG image and launch flyer"
+          git push
