@@ -1,1 +1,0 @@
-const parts=["/assets/main-part0.txt", "/assets/main-part1.txt", "/assets/main-part2.txt", "/assets/main-part3.txt", "/assets/main-part4.txt"];const texts=await Promise.all(parts.map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.text()})));const url=URL.createObjectURL(new Blob([texts.join('')],{type:'text/javascript'}));await import(url);
