@@ -13,6 +13,13 @@
 // verify/update claims, contact must be an email or @handle, length caps,
 // honeypot field ("website") silently accepted-and-discarded for bots.
 // Contact and proof links are stored privately and never published.
+//
+// Rate limit: a generous in-memory cap (20 valid submissions per IP per
+// hour, per warm instance) blunts scripted abuse without touching normal
+// makers. The frontend treats 429 like storage_unavailable, so a maker who
+// somehow hits it still gets the prefilled-email/copy fallback and nothing
+// is lost. Replace with a Vercel firewall rule or shared store before
+// enabling durable storage at scale.
 "use strict";
 
 const CAPS = {
@@ -22,6 +29,24 @@ const CAPS = {
 };
 const REQUIRED = ["productName", "maker", "country", "category", "revenueFigure", "revenueType", "contact"];
 const CLAIM_TYPES = ["verify", "update", "correct", "remove"];
+const RATE_LIMIT = 20;
+const RATE_WINDOW_MS = 60 * 60 * 1000;
+const rateBuckets = new Map();
+function rateLimited(req) {
+  const fwd = String((req.headers && (req.headers["x-forwarded-for"] || req.headers["x-real-ip"])) || "");
+  const ip = fwd.split(",")[0].trim() || "unknown";
+  const now = Date.now();
+  const hits = (rateBuckets.get(ip) || []).filter((t) => now - t < RATE_WINDOW_MS);
+  if (hits.length >= RATE_LIMIT) { rateBuckets.set(ip, hits); return true; }
+  hits.push(now);
+  rateBuckets.set(ip, hits);
+  if (rateBuckets.size > 5000) {
+    for (const [key, times] of rateBuckets) {
+      if (!times.some((t) => now - t < RATE_WINDOW_MS)) rateBuckets.delete(key);
+    }
+  }
+  return false;
+}
 
 function clean(value, cap) {
   return typeof value === "string" ? value.trim().slice(0, cap) : "";
@@ -65,7 +90,7 @@ function validate(body) {
 
 async function storeInBlob(token, record) {
   const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-  const rand = Math.random().toString(36).slice(2, 10);
+  const rand = require("node:crypto").randomUUID();
   const pathname = `submissions/${stamp}-${rand}.json`;
   const res = await fetch(
     `https://blob.vercel-storage.com/${pathname}?access=private`,
@@ -109,6 +134,10 @@ module.exports = async function handler(req, res) {
   }
   const { data, error } = validate(body);
   if (error) return res.status(400).json({ ok: false, error });
+  if (rateLimited(req)) {
+    res.setHeader("retry-after", "3600");
+    return res.status(429).json({ ok: false, code: "rate_limited", error: "Too many submissions from this connection. Please try again later." });
+  }
 
   const record = {
     ...data,

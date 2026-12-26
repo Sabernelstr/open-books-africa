@@ -80,6 +80,8 @@ module.exports = function handler(req, res) {
     return res.status(404).send("Badge not found");
   }
   res.setHeader("content-type", "image/svg+xml; charset=utf-8");
+  res.setHeader("content-security-policy", "default-src 'none'; sandbox");
+  res.setHeader("x-content-type-options", "nosniff");
   res.setHeader("cache-control", "public, max-age=3600, s-maxage=86400");
   return res.status(200).send(badgeSvg(product, match[2], match[3]));
 };

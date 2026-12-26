@@ -27,7 +27,7 @@
     {
       "name": "Social Wizard",
       "maker": "Kelechi Onyeama",
-      "country": "Nigeria \u2192 US (diaspora)",
+      "country": "Nigeria → US (diaspora)",
       "description": "AI app suggesting replies to chat screenshots",
       "category": "Consumer AI app",
       "product_url": "",
@@ -67,7 +67,7 @@
     {
       "name": "CleanEats",
       "maker": "Kelechi Onyeama",
-      "country": "Nigeria \u2192 US (diaspora)",
+      "country": "Nigeria → US (diaspora)",
       "description": "AI calorie/food-scanner and meal-planning app",
       "category": "Health app",
       "product_url": "",
@@ -82,7 +82,7 @@
       "payment_provider": "App Store subscriptions (reported)",
       "contact": "",
       "status": "solid",
-      "notes": "Total, not monthly \u2014 not ranked by monthly equiv. Now under another publisher after sale."
+      "notes": "Total, not monthly — not ranked by monthly equiv. Now under another publisher after sale."
     },
     {
       "name": "RapidSave",
@@ -102,7 +102,7 @@
       "payment_provider": "Unknown",
       "contact": "@Philipofficial9",
       "status": "provisional",
-      "notes": "Undated peak \u2014 verify before publishing/ranking."
+      "notes": "Undated peak — verify before publishing/ranking."
     },
     {
       "name": "Ferndesk",
@@ -142,7 +142,7 @@
       "payment_provider": "Polar",
       "contact": "@AbdoMobayad",
       "status": "solid",
-      "notes": "Same value repeats Aug-Dec 2026 \u2014 likely stale sync, re-check."
+      "notes": "Same value repeats Aug-Dec 2026 — likely stale sync, re-check."
     },
     {
       "name": "Vidmoat",
@@ -222,7 +222,7 @@
       "payment_provider": "Unknown",
       "contact": "HermanMartinus (HN)",
       "status": "solid",
-      "notes": "Conservative dated figure used; an undated interview suggests ~$5,000/mo \u2014 confirm with maker."
+      "notes": "Conservative dated figure used; an undated interview suggests ~$5,000/mo — confirm with maker."
     },
     {
       "name": "Check ID",
@@ -340,7 +340,6 @@
       "trust_label": "Claimed",
       "team": "Solo",
       "payment_provider": "Paddle",
-      "contact": "allen@formgrid.dev",
       "status": "solid",
       "notes": "8 paying customers, 290+ users."
     },
@@ -382,7 +381,7 @@
       "payment_provider": "Polar (also listed Stripe)",
       "contact": "@m0nica",
       "status": "solid",
-      "notes": "Expired payment connection \u2014 stale verified figure."
+      "notes": "Expired payment connection — stale verified figure."
     },
     {
       "name": "Mido Deep Search",
@@ -422,7 +421,7 @@
       "payment_provider": "Unknown",
       "contact": "@docmetrics",
       "status": "provisional",
-      "notes": "Another directory shows $0 monthly \u2014 conflicting, confirm."
+      "notes": "Another directory shows $0 monthly — conflicting, confirm."
     },
     {
       "name": "CodeHub Academy",
@@ -451,7 +450,7 @@
       "description": "AI legal research/practice management for law firms",
       "category": "LegalTech AI",
       "product_url": "https://modulaw.ai",
-      "revenue_figure": "over \u20a64,000,000",
+      "revenue_figure": "over ₦4,000,000",
       "revenue_type": "total revenue since paid launch Aug 2025",
       "currency": "NGN",
       "monthly_equiv_usd": null,
@@ -471,7 +470,7 @@
       "description": "Event management and ticketing for African organisers",
       "category": "EventTech",
       "product_url": "https://ostivities.com",
-      "revenue_figure": "close to \u20a63,000,000",
+      "revenue_figure": "close to ₦3,000,000",
       "revenue_type": "total revenue (~2,000 tickets)",
       "currency": "NGN",
       "monthly_equiv_usd": null,
@@ -491,8 +490,8 @@
       "description": "Salary transparency / compensation intelligence",
       "category": "HR data SaaS",
       "product_url": "https://salaryindex.ng",
-      "revenue_figure": "\u20a6162,963",
-      "revenue_type": "revenue last 30 days (\u20a61,102,945 last 12 months)",
+      "revenue_figure": "₦162,963",
+      "revenue_type": "revenue last 30 days (₦1,102,945 last 12 months)",
       "currency": "NGN",
       "monthly_equiv_usd": null,
       "date_stated": "Updated 23 Dec 2026",
@@ -502,16 +501,16 @@
       "payment_provider": "Bachs",
       "contact": "@sokeyea",
       "status": "solid",
-      "notes": "MRR \u20a60 \u2014 ads/one-off revenue."
+      "notes": "MRR ₦0 — ads/one-off revenue."
     },
     {
       "name": "One Million Squares",
       "maker": "Ayodele Samuel Adebayo (Uncle BigBay)",
       "country": "Nigeria",
-      "description": "Buy a tiny square of internet real estate for \u20a6100",
+      "description": "Buy a tiny square of internet real estate for ₦100",
       "category": "Novelty commerce",
       "product_url": "https://onemillionsquares.com",
-      "revenue_figure": "\u20a6466,317",
+      "revenue_figure": "₦466,317",
       "revenue_type": "revenue last 12 months/all-time shown",
       "currency": "NGN",
       "monthly_equiv_usd": null,
@@ -522,7 +521,7 @@
       "payment_provider": "Bachs",
       "contact": "@unclebigbay",
       "status": "solid",
-      "notes": "Last 30 days \u20a60."
+      "notes": "Last 30 days ₦0."
     },
     {
       "name": "PuzzofMe",
@@ -531,7 +530,7 @@
       "description": "Turn photos into shareable sliding puzzles",
       "category": "Consumer web game",
       "product_url": "https://puzzofme.com",
-      "revenue_figure": "\u20a6306,020",
+      "revenue_figure": "₦306,020",
       "revenue_type": "revenue last 12 months",
       "currency": "NGN",
       "monthly_equiv_usd": null,
@@ -551,7 +550,7 @@
       "description": "Insight-first web analytics",
       "category": "Analytics SaaS",
       "product_url": "https://sabilytics.com",
-      "revenue_figure": "\u20a625,000 MRR; \u20a636,041",
+      "revenue_figure": "₦25,000 MRR; ₦36,041",
       "revenue_type": "MRR / last 30 days",
       "currency": "NGN",
       "monthly_equiv_usd": null,
@@ -562,7 +561,7 @@
       "payment_provider": "Paystack",
       "contact": "@unclebigbay",
       "status": "solid",
-      "notes": "\u20a682,259 last 12 months."
+      "notes": "₦82,259 last 12 months."
     },
     {
       "name": "Buy Me a Malt",
@@ -571,8 +570,8 @@
       "description": "Creator tip pages with Nigerian bank withdrawals",
       "category": "Creator economy",
       "product_url": "https://buymeamalt.com",
-      "revenue_figure": "\u20a628,176",
-      "revenue_type": "revenue last 30 days (\u20a664,497 last 12 months)",
+      "revenue_figure": "₦28,176",
+      "revenue_type": "revenue last 30 days (₦64,497 last 12 months)",
       "currency": "NGN",
       "monthly_equiv_usd": null,
       "date_stated": "Updated 24 Dec 2026",
@@ -582,7 +581,7 @@
       "payment_provider": "Bachs",
       "contact": "@unclebigbay",
       "status": "solid",
-      "notes": "MRR \u20a60."
+      "notes": "MRR ₦0."
     },
     {
       "name": "BizTrack-OS",
@@ -591,7 +590,7 @@
       "description": "SME operations software: inventory, sales, debtors",
       "category": "SME SaaS",
       "product_url": "",
-      "revenue_figure": "\u20a646,500",
+      "revenue_figure": "₦46,500",
       "revenue_type": "total revenue Jun-Oct 2026",
       "currency": "NGN",
       "monthly_equiv_usd": null,
@@ -609,10 +608,10 @@
     {
       "name": "Chatbase",
       "maker": "Yasser Elsaid",
-      "country": "Egypt \u2192 Canada",
+      "country": "Egypt → Canada",
       "description": "AI customer-service agents",
       "public_figure_or_traction": "$863,632 MRR, Stripe-verified via TrustMRR, 31 Jul 2026 (https://bizgut.com/founders/yasser-elsaid/chatbase/)",
-      "why_excluded": "Graduated: team 18-26, diaspora-based \u2014 no longer solo/very small. Great 'hall of fame' candidate, not seed leaderboard."
+      "why_excluded": "Graduated: team 18-26, diaspora-based — no longer solo/very small. Great 'hall of fame' candidate, not seed leaderboard."
     },
     {
       "name": "Hypefury",
@@ -620,7 +619,7 @@
       "country": "Morocco",
       "description": "Social scheduling/monetisation",
       "public_figure_or_traction": "$567,400 ARR Dec 2024 third-party (https://startupfounderstories.com/stories/samy-dindane-hypefury-twitter-scheduling); founder-stated $22K/mo in 2021 with ~15 team",
-      "why_excluded": "Conflicting figures, larger team \u2014 verify current size/revenue."
+      "why_excluded": "Conflicting figures, larger team — verify current size/revenue."
     },
     {
       "name": "SaaS Pegasus",
@@ -636,14 +635,14 @@
       "country": "South Africa",
       "description": "AI brand visibility analytics",
       "public_figure_or_traction": "$10,000/month, 4 Jun 2026, single header figure (https://aiolum.com/story/brandaxis/)",
-      "why_excluded": "Not in founders' own answers \u2014 needs maker confirmation."
+      "why_excluded": "Not in founders' own answers — needs maker confirmation."
     },
     {
       "name": "Selar",
       "maker": "Douglas Kendyson",
       "country": "Nigeria",
       "description": "Creator commerce platform",
-      "public_figure_or_traction": "\u20a618B+ paid out to creators in 2025 (payouts, not Selar revenue) https://techcabal.com/2026/02/14/selar-day1-1000/",
+      "public_figure_or_traction": "₦18B+ paid out to creators in 2025 (payouts, not Selar revenue) https://techcabal.com/2026/02/14/selar-day1-1000/",
       "why_excluded": "Team ~30; headline figure is payouts, not revenue."
     },
     {
@@ -652,7 +651,7 @@
       "country": "Nigeria",
       "description": "Viral browser life-sim game",
       "public_figure_or_traction": "Over $170,000 earned/contracted since launch, Oct 2026 https://techcabal.com/2026/10/09/lagos-life-maker-vatar-raises-500000/",
-      "why_excluded": "Raised $500K angel round Oct 2026 \u2014 no longer purely bootstrapped."
+      "why_excluded": "Raised $500K angel round Oct 2026 — no longer purely bootstrapped."
     },
     {
       "name": "Docmost",

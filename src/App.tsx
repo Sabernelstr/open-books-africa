@@ -150,7 +150,7 @@ type Product = ApiResponse<typeof api, "listDirectory">["products"][number];
 const BANDS = [
   { id: "10k", label: "$10K+ Club", min: 10000, blurb: "Five figures a month, in public." },
   { id: "1k", label: "$1K MRR Club", min: 1000, blurb: "Past the first real milestone." },
-  { id: "100", label: "First $100", min: 100, blurb: "Proof it can sell — the hardest dollars." },
+  { id: "100", label: "First $100", min: 100, blurb: "Proof it can sell, the hardest dollars." },
   { id: "start", label: "Getting Started", min: 0, blurb: "First revenue on the board." },
 ] as const;
 type BandId = (typeof BANDS)[number]["id"] | "unranked";
@@ -192,14 +192,14 @@ const shortType = (p: Product) => p.revenueType.split("(")[0]?.trim() || p.reven
 /* ---------- Maker badges ----------
    Every product page carries a badge the maker can put on their own site:
    the Open Books Africa mark, their rank (or an honest "Listed" for
-   unranked / provisional listings — provisional is never ranked), the
+   unranked / provisional listings, provisional is never ranked), the
    figure with its period, and the trust label. Light + dark, standard
    (320×96) + compact pill (280×48). The HTML embed is self-contained
    inline SVG, so it renders anywhere; the link target and the Markdown
    image URL point at SITE_URL, the public production address (badge
    images are served from /badges/<slug>-<theme>-<size>.svg there).
    SITE_URL is the ONE constant to swap if a custom domain replaces the
-   Vercel address. Nothing here reads the current page address — inside
+   Vercel address. Nothing here reads the current page address, inside
    the app shell that is an internal URL, not the public one. */
 const SITE_URL = "https://open-books-africa.vercel.app";
 const BADGE_BASE_URL = SITE_URL;
@@ -235,7 +235,7 @@ function badgeHeadline(p: Product, rank?: number): string {
 }
 function badgeAlt(p: Product, rank?: number): string {
   const trust = p.status === "provisional" ? "Provisional, not ranked" : p.trustLabel;
-  return `${p.name} — ${badgeHeadline(p, rank)}, ${badgeFigure(p)} (${trust}, stated ${p.dateStated})`;
+  return `${p.name}, ${badgeHeadline(p, rank)}, ${badgeFigure(p)} (${trust}, stated ${p.dateStated})`;
 }
 
 function badgeSvg(p: Product, rank: number | undefined, theme: BadgeTheme, size: BadgeSize): string {
@@ -331,11 +331,11 @@ function BadgeSection({ p, rank, onClaim }: { p: Product; rank?: number; onClaim
   };
   const copyHtml = async () => {
     await copyText(badgeHtmlEmbed(p, rank, theme, size));
-    announce(`HTML embed copied (${selectedLabel}) — paste it into your site. It links back to this product page on Open Books Africa.`);
+    announce(`HTML embed copied (${selectedLabel}), paste it into your site. It links back to this product page on Open Books Africa.`);
   };
   const copyMarkdown = async () => {
     await copyText(badgeMarkdownEmbed(p, rank, theme, size));
-    announce(`Markdown copied (${selectedLabel}) — for READMEs and docs. The badge image and link point at Open Books Africa.`);
+    announce(`Markdown copied (${selectedLabel}), for READMEs and docs. The badge image and link point at Open Books Africa.`);
   };
   const downloadSvg = () => {
     downloadBlob(new Blob([badgeSvg(p, rank, theme, size)], { type: "image/svg+xml" }), `${fileBase}.svg`);
@@ -362,25 +362,25 @@ function BadgeSection({ p, rank, onClaim }: { p: Product; rank?: number; onClaim
     };
     img.onerror = () => {
       URL.revokeObjectURL(svgUrl);
-      announce("PNG export didn't work in this browser — the SVG download will.");
+      announce("PNG export didn't work in this browser, the SVG download will.");
     };
     img.src = svgUrl;
   };
   const actionBtn = "btn-outline inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold";
   return (
     <section id="badge" aria-label={`${p.name} maker badge`} className="scroll-mt-6">
-      <h2 className="font-serif-d flex items-center gap-2.5 text-3xl font-semibold tracking-tight">
+      <h2 className="font-serif-d flex items-center gap-2.5 text-[1.65rem] font-semibold leading-tight tracking-tight sm:text-[2rem]">
         <Award size={24} style={{ color: "var(--accent-deep)" }} />
         {provisional ? "Show your listing" : rank != null ? "Show your rank" : "Show your listing"}
       </h2>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--dim)]">
         {provisional
-          ? <>A badge for {p.name}'s own site and README. It says “Listed” with a Provisional label — no rank — until the maker confirms the figure. Pick a variant, then copy or download it.</>
+          ? <>A badge for {p.name}'s own site and README. It says “Listed” with a Provisional label, no rank, until the maker confirms the figure. Pick a variant, then copy or download it.</>
           : rank != null
             ? <>A badge for {p.name}'s own site and README: № {rank} on Open Books Africa, {badgeFigure(p)}, {p.trustLabel.toLowerCase()} and date-stamped. Pick a variant, then copy or download it.</>
             : <>A badge for {p.name}'s own site and README: listed on Open Books Africa with its figure and trust label. Pick a variant, then copy or download it.</>}
       </p>
-      <div role="group" aria-label="Badge variant" className="mt-5 grid gap-3 sm:grid-cols-2">
+      <div role="group" aria-label="Badge variant" className="mt-4 grid gap-2.5 sm:grid-cols-2">
         {variants.map((v) => {
           const selected = v.theme === theme && v.size === size;
           const svg = badgeSvg(p, rank, v.theme, v.size);
@@ -388,7 +388,7 @@ function BadgeSection({ p, rank, onClaim }: { p: Product; rank?: number; onClaim
             <button key={v.label} type="button" aria-pressed={selected}
               aria-label={`Use ${v.label} badge for ${p.name}`}
               onClick={() => { setTheme(v.theme); setSize(v.size); }}
-              className="badge-option rounded-md border bg-[var(--surface2)] p-4 text-left transition"
+              className="badge-option rounded-2xl border bg-[var(--surface2)] p-3.5 text-left"
               style={{
                 borderColor: selected ? "var(--accent)" : "var(--border)",
                 boxShadow: selected ? "0 0 0 2px var(--accent)" : undefined,
@@ -430,12 +430,12 @@ function BadgeSection({ p, rank, onClaim }: { p: Product; rank?: number; onClaim
       <p className="max-w-2xl text-xs leading-relaxed text-[var(--dim)]">
         The HTML embed is self-contained and renders anywhere. Embed links and the Markdown
         badge image point at <span className="font-mono-num font-semibold">open-books-africa.vercel.app</span> and
-        link back to this page — so the figure behind the badge stays date-stamped and sourced.
+        link back to this page, so the figure behind the badge stays date-stamped and sourced.
       </p>
       {onClaim && (
         <p className="mt-4 text-sm leading-relaxed text-[var(--dim)]">
           {provisional
-            ? <>Is {p.name} yours? Claim the listing to confirm the figure — once verified, it earns a rank and the badge updates with it.</>
+            ? <>Is {p.name} yours? Claim the listing to confirm the figure, once verified, it earns a rank and the badge updates with it.</>
             : <>Maker of {p.name}? Claim this page to verify the figure and unlock the Verified badge tier.</>}{" "}
           <button type="button" onClick={onClaim}
             className="inline-flex min-h-11 items-center font-bold underline underline-offset-4" style={{ color: "var(--accent-deep)" }}>
@@ -449,10 +449,10 @@ function BadgeSection({ p, rank, onClaim }: { p: Product; rank?: number; onClaim
 
 
 const TRUST_EXPLAINER: Record<string, string> = {
-  Verified: "This figure came from a connected payment provider via a public dashboard. Check the stated date — a stale sync is still stale.",
+  Verified: "This figure came from a connected payment provider via a public dashboard. Check the stated date, a stale sync is still stale.",
   Claimed: "The maker stated this figure themselves, in a post, interview or on their own site.",
-  Public: "A third party — press, a directory, a profile — published this figure. The maker hasn't confirmed it here.",
-  Provisional: "This figure is provisional — stale, undated, conflicting, weakly attributed, or not quite revenue (for example GMV processed). It's shown for transparency, never ranked, and needs maker confirmation.",
+  Public: "A third party, press, a directory, a profile, published this figure. The maker hasn't confirmed it here.",
+  Provisional: "This figure is provisional, stale, undated, conflicting, weakly attributed, or not quite revenue (for example GMV processed). It's shown for transparency, never ranked, and needs maker confirmation.",
 };
 
 /* Claim kinds a maker can file against an existing listing. Verify/update
@@ -460,7 +460,7 @@ const TRUST_EXPLAINER: Record<string, string> = {
    contact + proof are owner-only and never published. */
 type ClaimType = "verify" | "update" | "correct" | "remove";
 const CLAIM_TYPES: { id: ClaimType; label: string; desc: string }[] = [
-  { id: "verify", label: "This is mine — verify my figure", desc: "Confirm the listed figure is right and earn the Verified tier + badge." },
+  { id: "verify", label: "This is mine: verify my figure", desc: "Confirm the listed figure is right and earn the Verified tier + badge." },
   { id: "update", label: "Update my figure", desc: "Revenue moved. Send the new figure with proof and we'll re-date the listing." },
   { id: "correct", label: "Correct my details", desc: "Name, maker, country, category or description needs fixing." },
   { id: "remove", label: "Remove my listing", desc: "Take this product off Open Books Africa entirely." },
@@ -487,10 +487,10 @@ function parseRoute(): Route {
 
 /* ---------- SEO: title, meta, Open Graph, Twitter, canonical, JSON-LD ---------- */
 const SITE_NAME = "Open Books Africa";
-const TAGLINE = "African indie products, making real money — in public.";
-const HOME_TITLE = "Open Books Africa — African Indie Products Making Real Money";
+const TAGLINE = "African indie products, making real money, in public.";
+const HOME_TITLE = "Open Books Africa: African Indie Products Making Real Money";
 const HOME_DESCRIPTION =
-  "Open Books Africa is a revenue leaderboard of African indie products and solo builders sharing real revenue in public — MRR, ARR and totals, date-stamped and linked to sources.";
+  "Open Books Africa is a revenue leaderboard of African indie products and solo builders sharing real revenue in public: MRR, ARR and totals, date-stamped and linked to sources.";
 
 function upsertMeta(selector: string, attrs: Record<string, string>, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(selector);
@@ -515,6 +515,17 @@ function applySeo(opts: {
   upsertMeta('meta[property="og:description"]', { property: "og:description" }, opts.description);
   upsertMeta('meta[property="og:url"]', { property: "og:url" }, opts.canonicalPath);
   upsertMeta('meta[property="og:image"]', { property: "og:image" }, absoluteUrl(opts.image));
+  if (opts.largeImage) {
+    upsertMeta('meta[property="og:image:width"]', { property: "og:image:width" }, "1200");
+    upsertMeta('meta[property="og:image:height"]', { property: "og:image:height" }, "630");
+    upsertMeta('meta[property="og:image:alt"]', { property: "og:image:alt" }, `${SITE_NAME}: ${TAGLINE}`);
+    upsertMeta('meta[name="twitter:image:alt"]', { name: "twitter:image:alt" }, `${SITE_NAME}: ${TAGLINE}`);
+  } else {
+    document.head.querySelector('meta[property="og:image:width"]')?.remove();
+    document.head.querySelector('meta[property="og:image:height"]')?.remove();
+    upsertMeta('meta[property="og:image:alt"]', { property: "og:image:alt" }, opts.title);
+    upsertMeta('meta[name="twitter:image:alt"]', { name: "twitter:image:alt" }, opts.title);
+  }
   upsertMeta('meta[name="twitter:card"]', { name: "twitter:card" }, opts.largeImage ? "summary_large_image" : "summary");
   upsertMeta('meta[name="twitter:title"]', { name: "twitter:title" }, opts.title);
   upsertMeta('meta[name="twitter:description"]', { name: "twitter:description" }, opts.description);
@@ -538,10 +549,10 @@ function applySeo(opts: {
 
 /* ---------- Open Books Africa brand ----------
    Logo mark: an open book (brown ink) with a rising royal-blue ledger line
-   across its pages — open books, revenue going up. Geometric strokes only,
+   across its pages, open books, revenue going up. Geometric strokes only,
    so it stays crisp at favicon size and inverts cleanly in dark mode via
    the theme tokens. */
-function LogoMark({ className = "h-9 w-9 sm:h-10 sm:w-10" }: { className?: string }) {
+function LogoMark({ className = "h-8 w-8 sm:h-9 sm:w-9" }: { className?: string }) {
   return (
     <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" className={`brand-mark shrink-0 ${className}`}>
       <path
@@ -562,7 +573,7 @@ function Brand({ className = "" }: { className?: string }) {
   return (
     <span className={`brand inline-flex items-center gap-2.5 ${className}`}>
       <LogoMark />
-      <span className="font-serif-d whitespace-nowrap text-[1.18rem] font-semibold leading-none tracking-tight text-[var(--text)] sm:text-[1.4rem]">
+      <span className="font-serif-d whitespace-nowrap text-[1.08rem] font-semibold leading-none tracking-tight text-[var(--text)] sm:text-[1.3rem]">
         Open Books{" "}
         <em className="font-medium" style={{ color: "var(--accent-deep)" }}>Africa</em>
       </span>
@@ -619,7 +630,8 @@ function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; 
       if (entries.some((e) => e.isIntersecting)) { setVisible(true); io.disconnect(); }
     }, { threshold: 0.04, rootMargin: "0px 0px 60px 0px" });
     io.observe(el);
-    return () => io.disconnect();
+    const fallback = window.setTimeout(() => setVisible(true), 2500);
+    return () => { io.disconnect(); window.clearTimeout(fallback); };
   }, []);
   return (
     <div ref={ref} style={delay ? { transitionDelay: `${delay}ms` } : undefined}
@@ -630,7 +642,10 @@ function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; 
 const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Animated count-up that lands exactly on the real figure. */
+/** Animated count-up that lands exactly on the real figure. The final
+   value is always the accessible text, and a fallback timer lands on it
+   even if IntersectionObserver never fires (below-fold stats, headless
+   screenshots, older browsers), so the board never sits reading 0. */
 function CountUp({ value, decimals = 0, prefix = "", suffix = "" }: {
   value: number; decimals?: number; prefix?: string; suffix?: string;
 }) {
@@ -640,25 +655,31 @@ function CountUp({ value, decimals = 0, prefix = "", suffix = "" }: {
   useEffect(() => {
     const el = ref.current;
     if (!el || value <= 0) return;
-    if (prefersReducedMotion() || doneRef.current) { setShown(value); return; }
+    if (prefersReducedMotion() || doneRef.current || typeof IntersectionObserver === "undefined") { setShown(value); return; }
     let raf = 0;
+    const fallback = window.setTimeout(() => { doneRef.current = true; setShown(value); }, 1500);
     const io = new IntersectionObserver((entries) => {
       if (!entries.some((e) => e.isIntersecting)) return;
       io.disconnect();
       let start: number | null = null;
       const tick = (now: number) => {
         if (start === null) start = now;
-        const t = Math.max(0, Math.min(1, (now - start) / 900));
+        const t = Math.max(0, Math.min(1, (now - start) / 800));
         setShown(Math.max(0, Math.min(value, value * (1 - Math.pow(1 - t, 3)))));
         if (t < 1) raf = requestAnimationFrame(tick);
         else { doneRef.current = true; setShown(value); }
       };
       raf = requestAnimationFrame(tick);
-    }, { threshold: 0.3 });
+    }, { threshold: 0.15 });
     io.observe(el);
-    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+    return () => { io.disconnect(); cancelAnimationFrame(raf); window.clearTimeout(fallback); };
   }, [value]);
-  return <span ref={ref} className="num">{prefix}{shown.toFixed(decimals)}{suffix}</span>;
+  const finalText = `${prefix}${value.toFixed(decimals)}${suffix}`;
+  return (
+    <span ref={ref} className="num" aria-label={finalText}>
+      <span aria-hidden="true">{prefix}{shown.toFixed(decimals)}{suffix}</span>
+    </span>
+  );
 }
 
 /** Slim blue scroll-progress line + back-to-top, both scroll-driven. */
@@ -673,7 +694,7 @@ function ScrollChrome() {
       requestAnimationFrame(() => {
         const max = document.documentElement.scrollHeight - window.innerHeight;
         setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
-        setShowTop(window.scrollY > 900);
+        setShowTop(window.scrollY > 1400);
         ticking = false;
       });
     };
@@ -687,14 +708,243 @@ function ScrollChrome() {
       {showTop && (
         <button type="button" aria-label="Back to top"
           onClick={() => window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" })}
-          className="btn-primary back-to-top bottom-safe-offset-5 fixed right-4 z-40 flex h-11 w-11 items-center justify-center rounded-full sm:right-6">
-          <ArrowUp size={19} strokeWidth={2.6} />
+          className="btn-primary back-to-top bottom-safe-offset-5 fixed left-3 z-40 flex h-11 w-11 items-center justify-center rounded-full shadow-lg sm:left-6">
+          <ArrowUp size={17} strokeWidth={2.6} />
         </button>
       )}
     </>
   );
 }
 
+/** The board in numbers: visual ledger summary computed live from the same
+   90 listings as the leaderboard. Provisional listings are always counted
+   separately and never ranked; local-currency and lifetime totals are never
+   converted, so combined revenue only sums solid, USD-comparable monthly
+   figures. Every bar carries its figure as text, so nothing depends on
+   reading the chart alone. */
+function StatisticsSection({ products }: { products: Product[] }) {
+  const solid = products.filter((p) => p.status === "solid");
+  const provisional = products.filter((p) => p.status === "provisional");
+  const usdMonthly = solid
+    .filter((p) => p.monthlyEquivUsd != null)
+    .sort((a, b) => (b.monthlyEquivUsd ?? 0) - (a.monthlyEquivUsd ?? 0));
+  const combined = usdMonthly.reduce((sum, p) => sum + (p.monthlyEquivUsd ?? 0), 0);
+  const values = usdMonthly.map((p) => p.monthlyEquivUsd ?? 0).sort((a, b) => a - b);
+  const median = values.length
+    ? values.length % 2
+      ? values[Math.floor(values.length / 2)]
+      : (values[values.length / 2 - 1] + values[values.length / 2]) / 2
+    : 0;
+  const top = usdMonthly[0];
+  const verified = products.filter((p) => p.trustLabel === "Verified").length;
+  const countryRows = [...new Set(products.map((p) => baseCountry(p.country)))]
+    .map((country) => {
+      const inCountry = products.filter((p) => baseCountry(p.country) === country);
+      const revenue = inCountry
+        .filter((p) => p.status === "solid" && p.monthlyEquivUsd != null)
+        .reduce((sum, p) => sum + (p.monthlyEquivUsd ?? 0), 0);
+      return {
+        country,
+        total: inCountry.length,
+        solid: inCountry.filter((p) => p.status === "solid").length,
+        provisional: inCountry.filter((p) => p.status === "provisional").length,
+        revenue,
+      };
+    })
+    .sort((a, b) => b.total - a.total || b.revenue - a.revenue || a.country.localeCompare(b.country));
+  const bandRows = BANDS.map((band) => ({
+    label: band.label,
+    count: usdMonthly.filter((p) => bandOf(p) === band.id).length,
+  }));
+  const trustRows = ["Verified", "Claimed", "Public", "Provisional"].map((label) => ({
+    label,
+    count: products.filter((p) => p.trustLabel === label).length,
+  }));
+  const maxBand = Math.max(1, ...bandRows.map((r) => r.count));
+  const maxCountry = Math.max(1, ...countryRows.map((r) => r.total));
+  const trustColors = ["var(--accent)", "var(--brown)", "var(--border-strong)", "var(--amber)"];
+  let trustAcc = 0;
+  const donutStops = trustRows.map((r, i) => {
+    const start = products.length ? (trustAcc / products.length) * 360 : 0;
+    trustAcc += r.count;
+    const end = products.length ? (trustAcc / products.length) * 360 : 0;
+    return `${trustColors[i]} ${start}deg ${end}deg`;
+  }).join(", ");
+  const solidPct = products.length ? (solid.length / products.length) * 100 : 0;
+  const highlights: { label: string; value: string; note: string }[] = [
+    { label: "Combined monthly equivalent", value: `${money(combined)}/mo`, note: `across ${usdMonthly.length} solid USD listings` },
+    { label: "Median monthly equivalent", value: `${money(Math.round(median))}/mo`, note: "half the board earns less, half more" },
+    ...(top ? [{ label: "Highest monthly equivalent", value: `${money(top.monthlyEquivUsd ?? 0)}/mo`, note: `${top.name}, ${top.revenueFigure} ${top.revenueType}` }] : []),
+    { label: "Verified via payment providers", value: String(verified), note: `of ${products.length} listings on the board` },
+  ];
+  return (
+    <section id="statistics" aria-label="Revenue statistics" className="scroll-mt-6">
+      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+        <h2 className="font-serif-d text-[1.65rem] font-semibold leading-tight tracking-tight sm:text-[2rem]">The board in numbers</h2>
+        <p className="num text-sm font-semibold" style={{ color: "var(--accent-deep)" }}>
+          {products.length} products · {countryRows.length} countries
+        </p>
+      </div>
+      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--dim)]">
+        The same {products.length} listings, counted up. Combined revenue only sums solid,
+        USD-comparable monthly figures. Provisional listings are counted separately and never
+        ranked, and local-currency totals are never converted.
+      </p>
+
+      {/* Highlight figures */}
+      <div className="mt-5 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+        {highlights.map((h) => (
+          <div key={h.label} className="panel min-w-0 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4">
+            <p className="kicker text-[var(--dim)]">{h.label}</p>
+            <p className="font-serif-d ledger-figure num mt-2.5 whitespace-nowrap text-[1.45rem] font-semibold leading-none sm:text-[1.7rem]" style={{ color: "var(--accent-deep)" }}>{h.value}</p>
+            <p className="mt-2 text-xs leading-snug text-[var(--dim)]">{h.note}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* Solid vs provisional composition */}
+      <div className="panel mt-2.5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h3 className="font-serif-d text-lg font-semibold tracking-tight">What the board is made of</h3>
+          <p className="num text-xs font-semibold text-[var(--dim)]">
+            {usdMonthly.length} of {solid.length} solid listings are USD-comparable monthly figures
+          </p>
+        </div>
+        <div aria-hidden className="mt-3.5 flex h-3 overflow-hidden rounded-full bg-[var(--amber-tint)]">
+          <span className="block h-full" style={{ width: `${solidPct}%`, background: "var(--accent)" }} />
+        </div>
+        <div className="mt-2.5 flex flex-col gap-x-5 gap-y-1.5 text-[13px] font-semibold sm:flex-row sm:flex-wrap">
+          <span className="flex items-start gap-1.5">
+            <span aria-hidden className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: "var(--accent)" }} />
+            <span className="min-w-0"><span className="num">{solid.length} solid</span>{" "}
+            <span className="font-medium text-[var(--dim)]">ranked where comparable</span></span>
+          </span>
+          <span className="flex items-start gap-1.5">
+            <span aria-hidden className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full border border-dashed" style={{ borderColor: "var(--amber)", background: "var(--amber-tint)" }} />
+            <span className="min-w-0"><span className="num">{provisional.length} provisional</span>{" "}
+            <span className="font-medium text-[var(--dim)]">listed separately, never ranked</span></span>
+          </span>
+        </div>
+      </div>
+
+      <div className="mt-2.5 grid items-start gap-2.5 lg:grid-cols-2">
+        {/* Revenue bands as ranked bars */}
+        <div className="panel rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
+          <h3 className="font-serif-d text-lg font-semibold tracking-tight">Revenue bands</h3>
+          <p className="mt-0.5 text-xs text-[var(--dim)]">Share of the {usdMonthly.length} solid USD-comparable listings</p>
+          <ul className="mt-4 space-y-3.5">
+            {bandRows.map((row) => {
+              const share = usdMonthly.length ? Math.round((row.count / usdMonthly.length) * 100) : 0;
+              return (
+                <li key={row.label}>
+                  <div className="flex items-baseline justify-between gap-3 text-sm">
+                    <span className="font-semibold">{row.label}</span>
+                    <span className="num whitespace-nowrap font-semibold">
+                      {row.count} <span className="font-medium text-[var(--dim)]">· {share}%</span>
+                    </span>
+                  </div>
+                  <div aria-hidden className="bar-track mt-1.5">
+                    <span className="bar-fill" style={{ width: `${Math.max(3, (row.count / maxBand) * 100)}%` }} />
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="mt-4 space-y-1.5 border-t border-[var(--border)] pt-3 text-[13px] text-[var(--dim)]">
+            <p className="flex items-baseline justify-between gap-3">
+              <span>Totals and local currency <span className="text-xs">(solid, not monthly-ranked)</span></span>
+              <span className="num font-semibold text-[var(--text)]">{solid.length - usdMonthly.length}</span>
+            </p>
+            <p className="flex items-baseline justify-between gap-3">
+              <span>Provisional <span className="text-xs">(counted separately)</span></span>
+              <span className="num font-semibold text-[var(--text)]">{provisional.length}</span>
+            </p>
+            <p className="num pt-0.5 text-xs">
+              {usdMonthly.length} + {solid.length - usdMonthly.length} + {provisional.length} = {products.length} listings
+            </p>
+          </div>
+        </div>
+
+        {/* Trust labels: donut + legend bars */}
+        <div className="panel rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
+          <h3 className="font-serif-d text-lg font-semibold tracking-tight">Trust labels</h3>
+          <p className="mt-0.5 text-xs text-[var(--dim)]">How each figure reached the board</p>
+          <div className="mt-4 flex items-center gap-5">
+            <div aria-hidden className="donut shrink-0" style={{ background: `conic-gradient(${donutStops})` }}>
+              <span className="donut-hole">
+                <span className="font-serif-d num block text-2xl font-semibold leading-none">{products.length}</span>
+                <span className="mt-1 block text-[10px] font-bold uppercase tracking-wide text-[var(--dim)]">listings</span>
+              </span>
+            </div>
+            <ul className="min-w-0 flex-1 space-y-2.5">
+              {trustRows.map((row, i) => {
+                const share = products.length ? Math.round((row.count / products.length) * 100) : 0;
+                return (
+                  <li key={row.label} className="flex items-baseline justify-between gap-3 text-sm">
+                    <span className="inline-flex min-w-0 items-center gap-2 font-semibold">
+                      <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: trustColors[i] }} />
+                      {row.label}
+                    </span>
+                    <span className="num whitespace-nowrap font-semibold">
+                      {row.count} <span className="font-medium text-[var(--dim)]">· {share}%</span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+          <p className="mt-4 border-t border-[var(--border)] pt-3 text-[13px] leading-relaxed text-[var(--dim)]">
+            Verified figures come from connected payment providers. Provisional figures are
+            shown for transparency and never ranked.
+          </p>
+        </div>
+      </div>
+
+      {/* By country: ranked bars, revenue right aligned */}
+      <div className="panel mt-2.5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h3 className="font-serif-d text-lg font-semibold tracking-tight">By country</h3>
+          <p className="text-xs font-semibold text-[var(--dim)]">Products, then combined solid USD/mo</p>
+        </div>
+        <ul className="mt-3 divide-y divide-[var(--border)]">
+          {countryRows.map((row) => (
+            <li key={row.country} className="py-2.5">
+              <div className="flex items-baseline justify-between gap-3 text-sm">
+                <span className="min-w-0 truncate font-semibold" title={row.country}>
+                  {FLAGS[row.country] ? `${FLAGS[row.country]} ` : ""}{row.country}
+                  <span className="num ml-2 text-xs font-medium text-[var(--dim)]">
+                    {row.solid} solid · {row.provisional} provisional
+                  </span>
+                </span>
+                <span className="num whitespace-nowrap font-semibold">
+                  {row.total}
+                  <span className="ml-2.5" style={row.revenue ? { color: "var(--accent-deep)" } : undefined}>
+                    {row.revenue ? `${money(row.revenue)}/mo` : <span className="text-xs font-medium text-[var(--dim)]">no USD figure yet</span>}
+                  </span>
+                </span>
+              </div>
+              <div aria-hidden className="bar-track mt-1.5">
+                <span className="bar-fill" style={{ width: `${Math.max(2, (row.total / maxCountry) * 100)}%` }} />
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="flex items-baseline justify-between gap-3 border-t-2 border-[var(--text)] pt-3 text-sm font-bold">
+          <span>All {countryRows.length} countries</span>
+          <span className="num whitespace-nowrap">
+            {products.length}
+            <span className="ml-2.5" style={{ color: "var(--accent-deep)" }}>{money(combined)}/mo</span>
+          </span>
+        </div>
+      </div>
+      <p className="mt-3 text-xs leading-relaxed text-[var(--dim)]">
+        Country is the maker's base country as listed, including diaspora makers under their
+        country of origin. "No USD figure yet" means no solid USD-comparable monthly figure
+        for that country yet, not zero revenue. Figures as researched 24 Dec 2026.
+      </p>
+    </section>
+  );
+}
 function useTheme() {
   const [theme, setTheme] = useState<"light" | "dark">(() => {
     try { return localStorage.getItem("revenue-ledger-theme") === "dark" ? "dark" : "light"; }
@@ -799,9 +1049,9 @@ export function App() {
     onSuccess: () => {
       setNotice(formKind === "claim"
         ? claimType === "remove"
-          ? "Removal request received — it's pending review. We'll confirm it's really you via your contact before anything comes down."
-          : "Claim received — it's pending review, so nothing public has changed yet. We'll check your proof, contact you if needed, and once approved your page and badge update (Verified tier where the proof supports it)."
-        : "Submission received — it's pending review, not on the leaderboard yet.");
+          ? "Removal request received, it's pending review. We'll confirm it's really you via your contact before anything comes down."
+          : "Claim received, it's pending review, so nothing public has changed yet. We'll check your proof, contact you if needed, and once approved your page and badge update (Verified tier where the proof supports it)."
+        : "Submission received, it's pending review, not on the leaderboard yet.");
       setForm({ productName: "", maker: "", country: "", category: "", productUrl: "", revenueFigure: "", revenueType: "MRR", paymentProvider: "", proofUrl: "", contact: "" });
       setShowForm(false);
       setSubmitFallback(null);
@@ -812,7 +1062,7 @@ export function App() {
       const message = e instanceof Error ? e.message : "";
       if (message.includes("storage_unavailable")) {
         const lines = [
-          formKind === "claim" ? `Open Books Africa claim — ${claimTypeLabel(claimType)}` : "Open Books Africa product submission",
+          formKind === "claim" ? `Open Books Africa claim, ${claimTypeLabel(claimType)}` : "Open Books Africa product submission",
           `Product: ${form.productName}`,
           `Maker: ${form.maker}`,
           `Country: ${form.country}`,
@@ -825,7 +1075,7 @@ export function App() {
         ].filter(Boolean).join("\n");
         setSubmitFallback(lines);
         setFallbackCopied(false);
-        setFormError("Online submission storage isn't switched on yet, so nothing was sent or saved. Your details are still here — send them by email or copy them below so they aren't lost.");
+        setFormError("Online submission storage isn't switched on yet, so nothing was sent or saved. Your details are still here, send them by email or copy them below so they aren't lost.");
       } else {
         setFormError(message || "Couldn't save. Try again.");
       }
@@ -880,7 +1130,7 @@ export function App() {
     };
     if (requiredLabels[k] && !v) return requiredLabels[k] ?? "";
     if (k === "proofUrl" && !v && formKind === "claim" && (claimType === "verify" || claimType === "update")) {
-      return "Add a proof link — a public post or dashboard link showing the figure. Never a password or API key.";
+      return "Add a proof link, a public post or dashboard link showing the figure. Never a password or API key.";
     }
     if ((k === "productUrl" || k === "proofUrl") && v) {
       try { const u = new URL(v); if (u.protocol !== "http:" && u.protocol !== "https:") throw new Error(); }
@@ -903,7 +1153,7 @@ export function App() {
     setFieldErrors(errors);
     const firstBad = Object.keys(errors)[0];
     if (firstBad) {
-      setFormError("A few fields need attention — they're marked below. Nothing was sent yet.");
+      setFormError("A few fields need attention, they're marked below. Nothing was sent yet.");
       const idMap: Record<string, string> = { productName: "f-name", maker: "f-maker", country: "f-country", category: "f-category", productUrl: "f-url", revenueFigure: "f-rev", revenueType: "f-revtype", paymentProvider: "f-pay", proofUrl: "f-proof", contact: "f-contact" };
       document.getElementById(idMap[firstBad] ?? "")?.focus();
       return;
@@ -970,10 +1220,10 @@ export function App() {
     setRoute({ view: "home", anchor: "submit" });
     scrollToAnchor("submit", true);
   };
-  const inputCls = "h-12 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 text-base text-[var(--text)] placeholder:text-[var(--dim)] transition";
+  const inputCls = "h-11 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 text-base text-[var(--text)] placeholder:text-[var(--dim)] transition";
   const labelCls = "mb-1.5 block text-sm font-bold text-[var(--text)]";
   const selectCls = (active: boolean) =>
-    `h-11 w-full cursor-pointer truncate rounded-full border pl-3.5 pr-8 text-base font-semibold transition sm:w-auto sm:text-sm ${
+    `filter-chip h-11 w-auto max-w-[12.5rem] shrink-0 cursor-pointer truncate rounded-full border pl-3.5 pr-8 text-base font-semibold sm:max-w-[14rem] sm:text-sm ${
       active
         ? "border-[var(--accent)] bg-[var(--accent-tint)] text-[var(--accent-deep)]"
         : "border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--brown)]"
@@ -999,34 +1249,30 @@ export function App() {
       <a key={`${p.id}-${listSignature}`} href={productPath(p)} onClick={goProduct(p)} data-product-slug={slugify(p.name)}
         style={{ animationDelay: `${Math.min(index, 10) * 35}ms` }}
         aria-label={`View ${p.name} revenue page, ${p.revenueFigure} ${p.revenueType}, ${p.trustLabel}${p.status === "provisional" ? ", provisional, not ranked" : rank != null ? `, ranked number ${rank} overall` : ", not monthly-ranked"}`}
-        className="row-item grid w-full grid-cols-[2.5rem_2.75rem_minmax(0,1fr)_6rem] items-start gap-x-3 border-b border-[var(--border)] px-3 py-4 text-left last:border-b-0 sm:grid-cols-[3rem_2.75rem_minmax(0,1fr)_9rem] sm:gap-x-4 sm:px-4">
-        <span className="relative flex h-11 items-center justify-end">
-          <span className={`font-serif-d text-[1.35rem] font-semibold leading-none ${rank != null ? "rank-num" : "text-[var(--dim)]"}`}>
-            {rank ?? "—"}
+        className="row-item grid w-full grid-cols-[1.9rem_2.5rem_minmax(0,1fr)_6.1rem] items-center gap-x-2.5 border-b border-[var(--border)] px-3 py-3 text-left last:border-b-0 sm:grid-cols-[2.75rem_2.75rem_minmax(0,1fr)_9rem] sm:gap-x-3.5 sm:px-4">
+        <span className="relative flex items-center justify-end">
+          <span className={`font-serif-d text-xl font-semibold leading-none sm:text-[1.35rem] ${rank != null ? "rank-num" : "text-[var(--dim)]"}`}>
+            {rank ?? "·"}
           </span>
-          {rank != null && filtersActive && <span className="absolute right-0 top-full mt-1 whitespace-nowrap text-[8px] font-bold uppercase tracking-[.08em] text-[var(--dim)]">overall</span>}
+          {rank != null && filtersActive && <span className="absolute right-0 top-full mt-0.5 whitespace-nowrap text-[8px] font-bold uppercase tracking-[.08em] text-[var(--dim)]">overall</span>}
         </span>
         <ProductLogo name={p.name} />
         <span className="min-w-0">
-          <span className="flex min-h-6 flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="row-name text-base font-bold leading-6 tracking-tight text-[var(--text)]">{p.name}</span>
+          <span className="flex min-h-6 flex-wrap items-center gap-x-2 gap-y-0.5">
+            <span className="row-name max-w-full truncate text-[15px] font-bold leading-6 tracking-tight text-[var(--text)]" title={p.name}>{p.name}</span>
             <TrustBadge p={p} />
             {p.status === "provisional" && <ProvisionalBadge />}
           </span>
-          <span className="mt-1 line-clamp-2 text-sm leading-5 text-[var(--dim)] sm:min-h-10" title={p.description}>{p.description}</span>
-          <span className="mt-1.5 block text-xs font-semibold leading-4 text-[var(--text)]">
-            {p.maker}
-          </span>
-          <span className="block text-xs font-medium leading-4 text-[var(--dim)]">
-            {flag ? `${flag} ` : ""}{p.country} · {p.category}{isDiaspora(p.country) ? " · Diaspora" : ""}
+          <span className="mt-0.5 line-clamp-1 text-[13px] leading-5 text-[var(--dim)] sm:line-clamp-2" title={p.description}>{p.description}</span>
+          <span className="mt-0.5 block truncate text-xs font-medium leading-4 text-[var(--dim)]" title={`${p.maker} · ${p.country} · ${p.category}`}>
+            <span className="font-semibold text-[var(--text)]">{p.maker}</span>{" · "}{flag ? `${flag} ` : ""}{p.country}{" · "}{p.category}{isDiaspora(p.country) ? " · Diaspora" : ""}
           </span>
         </span>
-        <span className="text-right">
-          <span className="row-figure font-mono-num block break-words text-[15px] font-semibold leading-6 text-[var(--text)] sm:text-lg">{p.revenueFigure}</span>
-          <span className="block text-xs leading-4 text-[var(--dim)]">{p.revenueType}</span>
-          <span className="block text-xs leading-4 text-[var(--dim)]">stated {p.dateStated}</span>
-          <span className="mt-1 inline-flex items-center justify-end gap-0.5 text-xs font-bold leading-4" style={{ color: "var(--accent-deep)" }}>
-            {bandLabel(p)}<ArrowUpRight size={13} className="row-arrow shrink-0" />
+        <span className="min-w-0 text-right">
+          <span className={`row-figure font-mono-num block break-words font-semibold text-[var(--text)] ${p.revenueFigure.length > 14 ? "text-[13px] leading-4" : "text-[15px] leading-5 sm:text-base"}`} title={`${p.revenueFigure} ${p.revenueType}`}>{p.revenueFigure}</span>
+          <span className="mt-0.5 block truncate text-[11px] leading-4 text-[var(--dim)]" title={`${p.revenueType}, stated ${p.dateStated}`}>{shortType(p)} · {p.dateStated}</span>
+          <span className="mt-0.5 inline-flex items-center justify-end gap-0.5 whitespace-nowrap text-[11px] font-bold leading-4" style={{ color: "var(--accent-deep)" }}>
+            {bandLabel(p) === "Not monthly-ranked" ? "Not ranked" : bandLabel(p)}<ArrowUpRight size={12} className="row-arrow shrink-0" />
           </span>
         </span>
       </a>
@@ -1036,8 +1282,8 @@ export function App() {
   const stats: { value: number; decimals?: number; prefix?: string; suffix?: string; label: string }[] = [
     { value: products.length, label: "products listed" },
     { value: countries.length, label: "countries represented" },
-    { value: combined / 1000, decimals: 1, prefix: "$", suffix: "K/mo", label: "combined monthly-equivalent, solid USD-comparable listings" },
-    { value: verifiedCount, label: "figures verified via payment providers" },
+    { value: combined / 1000, decimals: 1, prefix: "$", suffix: "K/mo", label: "combined monthly, solid USD" },
+    { value: verifiedCount, label: "verified via providers" },
   ];
 
   /* ----- Product page routing + SEO ----- */
@@ -1085,7 +1331,7 @@ export function App() {
       }
       const p = currentProduct;
       const rankText = currentRank != null ? ` Ranked #${currentRank} on Open Books Africa, the leaderboard of African indie products sharing revenue in public.` : " Listed on Open Books Africa, the leaderboard of African indie products sharing revenue in public.";
-      const title = `${p.name} Revenue — ${p.revenueFigure} ${shortType(p)} | ${SITE_NAME}`;
+      const title = `${p.name} Revenue: ${p.revenueFigure} ${shortType(p)} | ${SITE_NAME}`;
       const description = `${p.name} by ${p.maker} (${p.country}) reported ${p.revenueFigure} ${p.revenueType}, stated ${p.dateStated} (${p.trustLabel}).${rankText} ${p.description}.`;
       const canonicalPath = productUrl(p);
       const logo = LOGOS[p.name];
@@ -1124,7 +1370,7 @@ export function App() {
           { "@type": "WebSite", name: SITE_NAME, description: HOME_DESCRIPTION, url: basePath },
           {
             "@type": "ItemList",
-            name: "Open Books Africa — African indie products revenue leaderboard",
+            name: "Open Books Africa: African indie products revenue leaderboard",
             description: HOME_DESCRIPTION,
             numberOfItems: orderedAll.length,
             itemListElement: orderedAll.map((p, i) => ({
@@ -1158,10 +1404,10 @@ export function App() {
       <SkipLink />
       <ScrollChrome />
       <SafeAreaTopScrim backgroundColor={theme === "dark" ? "#251a10" : "#faf7f1"} />
-      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Masthead */}
-        <header className="pt-5">
-          <div className="flex items-center justify-between gap-3 pb-4">
+        <header className="pt-4">
+          <div className="flex items-center justify-between gap-3 pb-3">
             <Brand />
             <div className="flex shrink-0 items-center gap-2">
               <button type="button" onClick={toggle}
@@ -1174,47 +1420,42 @@ export function App() {
               </button>
             </div>
           </div>
-          <div className="ledger-hero rule-double pb-2 pl-5 pt-8 sm:pl-9 sm:pt-10">
-            <p className="hero-in kicker mb-4 text-[var(--dim)]"><span className="folio normal-case tracking-normal">Folio № 01</span> · The revenue leaderboard · Researched 24 Dec 2026</p>
-            <h1 className="hero-in font-serif-d display-serif max-w-3xl text-balance text-[2.6rem] font-semibold leading-[1.04] sm:text-6xl" style={{ animationDelay: "60ms" }}>
-              African indie products, making <em className="font-medium" style={{ color: "var(--accent-deep)" }}>real money</em> — in public.
+          <div className="ledger-hero rule-double pb-1 pl-4 pt-5 sm:pl-8 sm:pt-7">
+            <p className="hero-in kicker mb-3 text-[var(--dim)]"><span className="folio normal-case tracking-normal">Folio № 01</span> · Revenue leaderboard · 24 Dec 2026</p>
+            <h1 className="hero-in font-serif-d display-serif max-w-3xl text-balance text-[2rem] font-semibold leading-[1.08] sm:text-5xl sm:leading-[1.05]" style={{ animationDelay: "60ms" }}>
+              African indie products, making <em className="font-medium" style={{ color: "var(--accent-deep)" }}>real money</em>, in public.
             </h1>
-            <div className="mt-6 flex flex-col gap-5 pb-8 sm:flex-row sm:items-end sm:justify-between">
-              <p className="hero-in max-w-xl text-pretty text-base leading-relaxed text-[var(--dim)] sm:text-lg" style={{ animationDelay: "120ms" }}>
+            <div className="mt-4 flex flex-col gap-4 pb-5 sm:flex-row sm:items-end sm:justify-between sm:pb-6">
+              <p className="hero-in max-w-xl text-pretty text-[15px] leading-relaxed text-[var(--dim)] sm:text-base" style={{ animationDelay: "120ms" }}>
                 Open Books Africa is a leaderboard of solo builders and small teams sharing their revenue out loud.
-                Every figure is date-stamped and linked to its source — nothing here pretends to be live.
+                Every figure is date-stamped and linked to its source. Nothing here pretends to be live.
               </p>
-              <div className="hero-in flex shrink-0 flex-wrap gap-2.5" style={{ animationDelay: "220ms" }}>
-                <a href="#leaderboard" className="btn-primary inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-bold">
+              <div className="hero-in flex shrink-0 flex-nowrap gap-2 sm:gap-2.5" style={{ animationDelay: "220ms" }}>
+                <a href="#leaderboard" className="btn-primary inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-3.5 py-2 text-[13px] font-bold sm:px-4 sm:text-sm">
                   Explore the leaderboard <ArrowRight size={17} strokeWidth={2.6} className="btn-arrow" />
                 </a>
-                <button type="button" onClick={() => openSubmit("claim")} className="btn-outline inline-flex items-center justify-center rounded-full px-5 py-2.5 font-bold">
+                <button type="button" onClick={() => openSubmit("claim")} className="btn-outline inline-flex min-h-11 items-center justify-center rounded-full px-3.5 py-2 text-[13px] font-bold sm:px-4 sm:text-sm">
                   Claim a listing
                 </button>
               </div>
             </div>
           </div>
           {products.length > 0 ? (
-            <section aria-label="Directory stats" className="grid grid-cols-2 border-y border-[var(--border)] lg:grid-cols-4">
+            <section aria-label="Directory stats" className="stat-strip grid grid-cols-4 border-y border-[var(--border)]">
               {stats.map((stat, i) => (
                 <div key={stat.label}
-                  className={`hero-in py-5 ${[
-                    "pl-0 pr-4",
-                    "border-l border-[var(--border)] pl-4 pr-0 lg:pr-4",
-                    "border-t border-[var(--border)] pl-0 pr-4 lg:border-l lg:border-t-0 lg:pl-4",
-                    "border-l border-t border-[var(--border)] pl-4 pr-0 lg:border-t-0",
-                  ][i] ?? ""}`}
+                  className={`hero-in min-w-0 py-3.5 sm:py-4 ${i === 0 ? "pl-0 pr-3" : "border-l border-[var(--border)] px-3 sm:px-4"}`}
                   style={{ animationDelay: `${320 + i * 90}ms` }}>
-                  <div className="font-serif-d whitespace-nowrap text-3xl font-semibold leading-none tracking-tight sm:text-4xl">
+                  <div className="font-serif-d whitespace-nowrap text-[1.02rem] font-semibold leading-none tracking-tight sm:text-[2rem]">
                     <CountUp value={stat.value} decimals={stat.decimals} prefix={stat.prefix} suffix={stat.suffix} />
                   </div>
-                  <div className="mt-2.5 max-w-56 text-xs font-medium leading-snug text-[var(--dim)]">{stat.label}</div>
+                  <div className="mt-1.5 max-w-56 text-pretty text-[11px] font-medium leading-snug text-[var(--dim)] sm:text-xs">{stat.label}</div>
                 </div>
               ))}
             </section>
           ) : dir.isPending ? (
-            <div aria-label="Loading directory" className="grid grid-cols-2 gap-px border-y border-[var(--border)] lg:grid-cols-4">
-              {[0, 1, 2, 3].map((i) => <div key={i} className="skeleton h-24" />)}
+            <div aria-label="Loading directory" className="grid grid-cols-4 gap-px border-y border-[var(--border)]">
+              {[0, 1, 2, 3].map((i) => <div key={i} className="skeleton h-[4.5rem]" />)}
             </div>
           ) : null}
         </header>
@@ -1228,28 +1469,28 @@ export function App() {
           {dir.data && products.length === 0 && <p className="py-14 text-center text-[var(--dim)]">No listings on Open Books Africa yet.</p>}
 
           {podium.length === 3 && (
-            <Reveal className="mt-14">
+            <Reveal className="mt-9 sm:mt-11">
               <section aria-label="Top of the board">
                 <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                  <h2 className="font-serif-d text-3xl font-semibold tracking-tight sm:text-4xl">Top of the board</h2>
+                  <h2 className="font-serif-d text-[1.65rem] font-semibold leading-tight tracking-tight sm:text-[2rem]">Top of the board</h2>
                   <p className="text-sm text-[var(--dim)]">Highest monthly-equivalent figures among solid, USD-comparable listings.</p>
                 </div>
-                <div className="mt-5 grid gap-3 sm:grid-cols-3">
+                <div className="mt-4 grid gap-2.5 sm:grid-cols-3 sm:gap-3">
                   {podium.map((p, i) => {
                     const flag = FLAGS[baseCountry(p.country)];
                     return (
                       <Reveal key={p.id} delay={i * 110} className="h-full">
                       <a href={productPath(p)} onClick={goProduct(p)} data-product-slug={slugify(p.name)} aria-label={`View ${p.name} revenue page, ${p.revenueFigure} ${p.revenueType}, ${p.trustLabel}, ranked number ${i + 1}`}
-                        className="podium-card flex h-full w-full flex-col rounded-md border border-[var(--border)] bg-[var(--surface)] p-5 text-left">
+                        className="podium-card flex h-full w-full flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 text-left sm:p-5">
                         <span className="flex items-center justify-between">
-                          <ProductLogo name={p.name} size="lg" />
-                          <span className="rank-num font-serif-d flex h-16 items-baseline gap-1 text-4xl font-semibold leading-none"><span aria-hidden className="folio text-lg" style={{ color: "var(--dim)" }}>№</span>{i + 1}</span>
+                          <ProductLogo name={p.name} />
+                          <span className="rank-num font-serif-d flex items-baseline gap-1 text-[2rem] font-semibold leading-none"><span aria-hidden className="folio text-lg" style={{ color: "var(--dim)" }}>№</span>{i + 1}</span>
                         </span>
-                        <span className="mt-5 block truncate text-lg font-bold leading-6 tracking-tight" title={p.name}>{p.name}</span>
-                        <span className="mt-1 line-clamp-2 text-sm leading-5 text-[var(--dim)] sm:min-h-10">{p.maker} · {flag ? `${flag} ` : ""}{p.country}</span>
-                        <span className="mt-5 block">
-                          <span className="podium-figure ledger-figure font-serif-d display-serif block truncate text-4xl font-semibold leading-none" title={p.revenueFigure}>{p.revenueFigure}</span>
-                          <span className="mt-2.5 flex min-h-[1.625rem] flex-wrap items-center gap-2 text-xs font-medium leading-4 text-[var(--dim)] sm:min-h-16 sm:content-start">
+                        <span className="mt-3 block truncate text-base font-bold leading-6 tracking-tight" title={p.name}>{p.name}</span>
+                        <span className="mt-0.5 line-clamp-2 min-h-5 text-[13px] leading-5 text-[var(--dim)]" title={`${p.maker} · ${p.country}`}>{p.maker} · {flag ? `${flag} ` : ""}{p.country}</span>
+                        <span className="mt-auto block pt-3">
+                          <span className="podium-figure ledger-figure font-serif-d display-serif block truncate text-[1.85rem] font-semibold leading-none sm:text-[2.1rem]" title={p.revenueFigure}>{p.revenueFigure}</span>
+                          <span className="mt-2 flex flex-wrap items-center gap-2 text-xs font-medium leading-4 text-[var(--dim)]">
                             {p.revenueType} · {p.dateStated} <TrustBadge p={p} />
                           </span>
                         </span>
@@ -1263,15 +1504,15 @@ export function App() {
           )}
 
           {products.length > 0 && (
-            <Reveal className="mt-10">
+            <Reveal className="mt-7 sm:mt-9">
               <section aria-label="For makers: claim your page, get your badge"
-                className="panel ledger-hero flex flex-col gap-4 rounded-md border border-[var(--border)] bg-[var(--surface)] py-5 pl-6 pr-5 sm:flex-row sm:items-center sm:justify-between sm:pl-9 sm:pr-6">
+                className="panel ledger-hero flex flex-col gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] py-4 pl-6 pr-4 sm:flex-row sm:items-center sm:justify-between sm:pl-8 sm:pr-5">
                 <div className="max-w-xl">
-                  <h2 className="font-serif-d flex items-center gap-2 text-2xl font-semibold tracking-tight">
+                  <h2 className="font-serif-d flex items-center gap-2 text-xl font-semibold tracking-tight sm:text-2xl">
                     <Award size={21} style={{ color: "var(--accent-deep)" }} /> Makers: claim your page, get your badge.
                   </h2>
                   <p className="mt-1.5 text-sm leading-relaxed text-[var(--dim)]">
-                    Every listing has a badge for your own site — rank, figure and trust label, in light or dark.
+                    Every listing has a badge for your own site, rank, figure and trust label, in light or dark.
                     Claim your page to verify your figure, fix your details, and unlock the Verified tier.
                   </p>
                 </div>
@@ -1292,26 +1533,26 @@ export function App() {
           )}
 
           {products.length > 0 && (
-            <section id="leaderboard" aria-label="Leaderboard" className="scroll-mt-6 pt-16">
+            <section id="leaderboard" aria-label="Leaderboard" className="scroll-mt-6 pt-10 sm:pt-12">
               <Reveal>
-                <h2 className="font-serif-d text-3xl font-semibold tracking-tight sm:text-4xl">The leaderboard</h2>
+                <h2 className="font-serif-d text-[1.65rem] font-semibold leading-tight tracking-tight sm:text-[2rem]">The leaderboard</h2>
                 <p className="mt-2 max-w-xl text-sm leading-relaxed text-[var(--dim)]">
                   Ranked by monthly-equivalent revenue where figures are comparable, grouped by milestone.
                   Provisional listings are marked, listed after solid ones, and never ranked.
-                  Open any product for its own page — source, date and story.
+                  Open any product for its own page, source, date and story.
                 </p>
               </Reveal>
 
-              {/* Search & filters — deliberately static (not sticky), so it never
+              {/* Search & filters, deliberately static (not sticky), so it never
                   overlaps the list while scrolling. Compact two-column grid on
                   phones; every control is the same 40px height. */}
-              <div className="panel mt-6 rounded-md border border-[var(--border)] bg-[var(--surface)] p-3 sm:p-4">
+              <div className="panel mt-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-2.5 sm:p-3">
                 <div className="relative">
                   <Search size={17} aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--dim)]" />
                   <input id="leaderboard-search" type="search" autoComplete="off" enterKeyHint="search"
-                    aria-label="Search products, makers or categories" placeholder="Search product, maker, category…"
+                    aria-label="Search products, makers or categories" placeholder="Search product or maker…"
                     value={query} onChange={(e) => setQuery(e.target.value)}
-                    className="h-11 w-full rounded-full border border-[var(--border-strong)] bg-[var(--bg)] pl-10 pr-12 text-base text-[var(--text)] placeholder:text-[var(--dim)] transition" />
+                    className="h-12 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--surface2)] pl-10 pr-12 text-base font-medium text-[var(--text)] placeholder:text-[var(--dim)]" />
                   {!query && (
                     <kbd aria-hidden className="pointer-events-none absolute right-3.5 top-1/2 hidden h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--surface)] text-xs font-bold text-[var(--dim)] sm:flex">/</kbd>
                   )}
@@ -1322,57 +1563,57 @@ export function App() {
                     </button>
                   )}
                 </div>
-                <div className="mt-2.5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
+                <div className="chip-row mt-2.5 flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0" aria-label="Filters">
                   <select aria-label="Filter by country" value={country} onChange={(e) => setCountry(e.target.value)} className={selectCls(country !== "all")}>
-                    <option value="all">All countries</option>{countries.map((c) => <option key={c} value={c}>{FLAGS[c] ? `${FLAGS[c]} ` : ""}{c}</option>)}
+                    <option value="all">Country</option>{countries.map((c) => <option key={c} value={c}>{FLAGS[c] ? `${FLAGS[c]} ` : ""}{c}</option>)}
                   </select>
                   <select aria-label="Filter by category" value={category} onChange={(e) => setCategory(e.target.value)} className={selectCls(category !== "all")}>
-                    <option value="all">All categories</option>{categories.map((c) => <option key={c} value={c}>{c}</option>)}
+                    <option value="all">Category</option>{categories.map((c) => <option key={c} value={c}>{c}</option>)}
                   </select>
                   <select aria-label="Filter by trust label" value={trust} onChange={(e) => setTrust(e.target.value)} className={selectCls(trust !== "all")}>
-                    <option value="all">Any trust label</option><option>Verified</option><option>Claimed</option><option>Public</option>
+                    <option value="all">Trust</option><option>Verified</option><option>Claimed</option><option>Public</option>
                   </select>
                   <select aria-label="Filter by revenue band" value={band} onChange={(e) => setBand(e.target.value)} className={selectCls(band !== "all")}>
-                    <option value="all">All revenue bands</option>
+                    <option value="all">Revenue</option>
                     {BANDS.map((b) => <option key={b.id} value={b.id}>{b.label}</option>)}
                     <option value="unranked">Not monthly-ranked</option>
                   </select>
                   <select aria-label="Filter by maker base" value={base} onChange={(e) => setBase(e.target.value)} className={selectCls(base !== "all")}>
-                    <option value="all">Based anywhere</option>
+                    <option value="all">Based</option>
                     <option value="africa">Based in Africa</option>
                     <option value="diaspora">African diaspora</option>
                   </select>
                   <button type="button" role="switch" aria-checked={showProvisional}
                     aria-label="Show provisional listings"
                     onClick={() => setShowProvisional((v) => !v)}
-                    className={`flex h-11 items-center justify-between gap-2 rounded-full border px-3.5 text-sm font-semibold transition sm:justify-start ${
+                    className={`flex h-11 shrink-0 items-center gap-2 rounded-full border px-3.5 text-sm font-semibold ${
                       showProvisional
                         ? "border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--brown)]"
                         : "border-[var(--accent)] bg-[var(--accent-tint)] text-[var(--accent-deep)]"
                     }`}>
-                    <span className="whitespace-nowrap">Show provisional</span>
+                    <span className="whitespace-nowrap">Provisional</span>
                     <span aria-hidden className="toggle-track" data-on={showProvisional}>
                       <span className="toggle-thumb" />
                     </span>
                   </button>
                   {filtersActive && (
                     <button type="button" onClick={clearFilters}
-                      className="inline-flex h-11 items-center justify-center gap-1 rounded-full px-3 text-sm font-bold sm:justify-start" style={{ color: "var(--accent-deep)" }}>
-                      <X size={15} strokeWidth={3} /> Clear filters
+                      className="inline-flex h-11 shrink-0 items-center justify-center gap-1 rounded-full border border-[var(--accent)] bg-[var(--accent-tint)] px-3.5 text-sm font-bold" style={{ color: "var(--accent-deep)" }}>
+                      <X size={15} strokeWidth={3} /> Clear ({activeFilterCount})
                     </button>
                   )}
                 </div>
               </div>
-              <p className="mt-4 text-sm font-medium text-[var(--dim)]" role="status" aria-live="polite" aria-atomic="true">
+              <p className="mt-3 text-[13px] font-medium text-[var(--dim)]" role="status" aria-live="polite" aria-atomic="true">
                 Showing <span className="num font-bold text-[var(--text)]">{filtered.length}</span> of <span className="num">{products.length}</span> products
                 {filtersActive ? ` · ${activeFilterCount} filter${activeFilterCount === 1 ? "" : "s"} active` : ""}
                 {filtersActive && filtered.length > 0 ? " · numbers are each product's overall rank" : ""}
               </p>
               {filtered.length === 0 && (
-                <div className="panel mt-6 rounded-md border border-[var(--border)] bg-[var(--surface)] px-6 py-12 text-center">
+                <div className="panel mt-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-6 py-10 text-center">
                   <div className="flex justify-center opacity-70"><LogoMark className="h-11 w-11" /></div>
                   <p className="font-serif-d mt-4 text-xl font-semibold">That page of the ledger is blank.</p>
-                  <p className="mt-1 text-sm text-[var(--dim)]">Loosen a filter or two — the board is bigger than that.</p>
+                  <p className="mt-1 text-sm text-[var(--dim)]">Loosen a filter or two, the board is bigger than that.</p>
                   <button type="button" onClick={clearFilters} className="btn-primary mt-5 rounded-full px-5 py-2.5 text-sm font-bold">Clear all filters</button>
                 </div>
               )}
@@ -1388,7 +1629,7 @@ export function App() {
                         <span className="num text-xs font-bold text-[var(--dim)]">{inBand.length} {inBand.length === 1 ? "product" : "products"}</span>
                         <span className="text-sm italic text-[var(--dim)]" style={{ fontFamily: "var(--font-serif)" }}>{b.blurb}</span>
                       </div>
-                      <div className="panel mt-3 overflow-hidden rounded-md border border-[var(--border)] bg-[var(--surface)]">
+                      <div className="panel mt-2.5 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
                         {inBand.slice(0, shown).map((p, i) => row(p, i))}
                       </div>
                       {shown < inBand.length && (
@@ -1406,16 +1647,16 @@ export function App() {
                 );
               })}
               {unranked.length > 0 && (
-                <Reveal className="mt-10">
+                <Reveal className="mt-7 sm:mt-9">
                   <section aria-label="Totals and local-currency revenue">
                     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                      <h3 className="font-serif-d flex items-center gap-2 text-2xl font-semibold tracking-tight">
+                      <h3 className="font-serif-d flex items-center gap-2 text-xl font-semibold tracking-tight sm:text-2xl">
                         <Landmark size={20} style={{ color: "var(--brown)" }} /> Totals &amp; local currency
                       </h3>
                       <span className="num text-xs font-bold text-[var(--dim)]">{unranked.length} products</span>
                     </div>
-                    <p className="mt-2 text-sm text-[var(--dim)]">Figures that aren't monthly-comparable — lifetime totals, trailing-12-month revenue, or local-currency amounts (₦, DH, KSh, R, FCFA) we don't convert to USD. Listed, not force-ranked.</p>
-                    <div className="panel mt-3 overflow-hidden rounded-md border border-[var(--border)] bg-[var(--surface)]">
+                    <p className="mt-2 text-sm text-[var(--dim)]">Figures that aren't monthly-comparable, lifetime totals, trailing-12-month revenue, or local-currency amounts (₦, DH, KSh, R, FCFA) we don't convert to USD. Listed, not force-ranked.</p>
+                    <div className="panel mt-2.5 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
                       {unranked.slice(0, visibleCount("unranked", unranked.length)).map((p, i) => row(p, i))}
                     </div>
                     {visibleCount("unranked", unranked.length) < unranked.length && (
@@ -1434,23 +1675,29 @@ export function App() {
             </section>
           )}
 
-          <Reveal className="mt-14">
+          {products.length > 0 && (
+            <Reveal className="mt-9 sm:mt-11">
+              <StatisticsSection products={products} />
+            </Reveal>
+          )}
+
+          <Reveal className="mt-9 sm:mt-11">
             <section id="methodology" aria-label="How trust labels work" className="scroll-mt-6">
               <h2 className="font-serif-d flex items-center gap-2.5 text-3xl font-semibold tracking-tight sm:text-4xl">
                 <ShieldCheck size={26} style={{ color: "var(--accent-deep)" }} /> How to read these numbers
               </h2>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--dim)]">
-                Every figure on Open Books Africa is a date-stamped public claim as researched on 24 Dec 2026 — not live data.
+                Every figure on Open Books Africa is a date-stamped public claim as researched on 24 Dec 2026, not live data.
                 Last updated 24 Dec 2026; each listing shows the date its figure was stated.
                 Monthly-equivalent is only derived where the source gives ARR (ARR / 12) and is labelled as such.
                 ₦ and DH figures are never converted.
               </p>
-              <div className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+              <div className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2">
                 {[
-                  { title: "Verified", Icon: BadgeCheck, body: "The figure came from a connected payment provider (Stripe, Polar, Paystack, Bachs…) via a public dashboard. Check the last-synced date — a stale sync is still stale." },
+                  { title: "Verified", Icon: BadgeCheck, body: "The figure came from a connected payment provider (Stripe, Polar, Paystack, Bachs…) via a public dashboard. Check the last-synced date, a stale sync is still stale." },
                   { title: "Claimed", Icon: Medal, body: "The maker stated the figure themselves, in a post, interview or on their own site." },
-                  { title: "Public", Icon: Globe2, body: "A third party — press, a directory, a profile — published the figure. The maker hasn't confirmed it here." },
-                  { title: "Provisional", Icon: Sparkles, body: "Stale, undated, conflicting, weakly attributed, or needing maker confirmation. Shown for transparency and clearly marked — but never ranked, and never above a solid listing. Hide them with the toggle above." },
+                  { title: "Public", Icon: Globe2, body: "A third party, press, a directory, a profile, published the figure. The maker hasn't confirmed it here." },
+                  { title: "Provisional", Icon: Sparkles, body: "Stale, undated, conflicting, weakly attributed, or needing maker confirmation. Shown for transparency and clearly marked, but never ranked, and never above a solid listing. Hide them with the toggle above." },
                 ].map((c) => (
                   <div key={c.title} className="border-t-2 border-[var(--text)] pt-4">
                     <p className="font-serif-d flex items-center gap-2 text-xl font-semibold">
@@ -1463,14 +1710,14 @@ export function App() {
             </section>
           </Reveal>
 
-          <Reveal className="mt-14">
-            <section id="submit" aria-label="Submit or claim a listing" className="scroll-mt-6 rounded-[10px] p-6 sm:p-9"
+          <Reveal className="mt-9 sm:mt-11">
+            <section id="submit" aria-label="Submit or claim a listing" className="scroll-mt-6 rounded-2xl p-5 sm:p-7"
               style={{ background: "var(--brown-panel)", color: "var(--brown-panel-text)" }}>
               <p className="kicker" style={{ color: "#c9a87c" }}>For makers</p>
               <h2 className="font-serif-d mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
                 Building in public? <em className="font-medium">Get on the board.</em>
               </h2>
-              <p className="mt-3 max-w-xl text-base leading-relaxed" style={{ color: "#d9c8ae" }}>
+              <p className="mt-2.5 max-w-xl text-[15px] leading-relaxed" style={{ color: "#d9c8ae" }}>
                 Submit your product to Open Books Africa, or claim and update a listing that's already here. Submissions are saved as{" "}
                 <strong style={{ color: "var(--brown-panel-text)" }}>pending &amp; unverified</strong> and reviewed before anything joins the Open Books Africa leaderboard.
               </p>
@@ -1486,7 +1733,7 @@ export function App() {
                 </div>
               )}
               {showForm && (
-                <form onSubmit={onSubmitForm} noValidate aria-busy={submit.isPending} className="modal-pop mt-6 space-y-5 rounded-2xl bg-[var(--surface)] p-5 text-[var(--text)] sm:p-6">
+                <form onSubmit={onSubmitForm} noValidate aria-busy={submit.isPending} className="modal-pop mt-5 space-y-4 rounded-2xl bg-[var(--surface)] p-4 text-[var(--text)] sm:p-5">
                   <div>
                     <p className="font-serif-d text-xl font-semibold">{formKind === "claim" ? "Claim / update a listing" : "Submit your product"}</p>
                     <p className="mt-1 text-sm text-[var(--dim)]">Fields marked * are required. Takes about a minute; we review before anything is listed.</p>
@@ -1543,7 +1790,7 @@ export function App() {
                     <div className="grid grid-cols-2 gap-3">
                       <div><label htmlFor="f-rev" className={labelCls}>Revenue figure <span aria-hidden>*</span></label>
                         <input {...FIELDS.submitListing.revenueFigure} id="f-rev" aria-label="Revenue figure" inputMode="decimal" value={form.revenueFigure} onChange={set("revenueFigure")} onBlur={blurField("revenueFigure")} aria-invalid={Boolean(fieldErrors.revenueFigure)} aria-describedby={fieldErrors.revenueFigure ? "f-rev-error" : "f-rev-help"} placeholder="$1,200 or ₦450,000" className={inputCls} />
-                        {fieldErrors.revenueFigure ? fieldErrorEl("revenueFigure", "f-rev-error") : <p id="f-rev-help" className="mt-1.5 text-xs leading-relaxed text-[var(--dim)]">Exactly as you'd state it publicly — currency included.</p>}</div>
+                        {fieldErrors.revenueFigure ? fieldErrorEl("revenueFigure", "f-rev-error") : <p id="f-rev-help" className="mt-1.5 text-xs leading-relaxed text-[var(--dim)]">Exactly as you'd state it publicly, currency included.</p>}</div>
                       <div><label htmlFor="f-revtype" className={labelCls}>Revenue type <span aria-hidden>*</span></label>
                         <select id="f-revtype" aria-label="Revenue type" value={form.revenueType} onChange={set("revenueType")} className={inputCls}>
                           <option>MRR</option><option>Revenue last 30 days</option><option>ARR</option><option>Total revenue</option><option>Monthly revenue</option>
@@ -1557,18 +1804,18 @@ export function App() {
                     <div><label htmlFor="f-proof" className={labelCls}>Source / proof link{formKind === "claim" && (claimType === "verify" || claimType === "update") ? <> <span aria-hidden>*</span></> : null}</label>
                       <input {...FIELDS.submitListing.proofUrl} id="f-proof" aria-label="Source or proof link" type="url" inputMode="url" value={form.proofUrl} onChange={set("proofUrl")} onBlur={blurField("proofUrl")} aria-invalid={Boolean(fieldErrors.proofUrl)} aria-describedby={fieldErrors.proofUrl ? "f-proof-error" : "f-proof-help"} placeholder="Link to your public post or dashboard" className={inputCls} />
                       {fieldErrors.proofUrl ? fieldErrorEl("proofUrl", "f-proof-error") : <p id="f-proof-help" className="mt-1.5 text-xs leading-relaxed text-[var(--dim)]">{formKind === "claim" && (claimType === "verify" || claimType === "update")
-                        ? "Required to verify or update a figure: a public post, a shareable payment-dashboard link (Stripe, Paystack, Polar…), or a hosted screenshot showing the number. Never send a password, API key or login details — we will never ask for them. The link is never published without checking with you."
+                        ? "Required to verify or update a figure: a public post, a shareable payment-dashboard link (Stripe, Paystack, Polar…), or a hosted screenshot showing the number. Never send a password, API key or login details, we will never ask for them. The link is never published without checking with you."
                         : formKind === "claim"
-                          ? "Optional, but a link that shows you're the maker — your site, social profile or a public post — speeds things up. Never send a password or API key; we will never ask for them."
+                          ? "Optional, but a link that shows you're the maker, your site, social profile or a public post, speeds things up. Never send a password or API key; we will never ask for them."
                           : "A public post or dashboard showing the figure speeds up review. Never send a password or API key. It's never published without checking with you."}</p>}</div>
                     <div><label htmlFor="f-contact" className={labelCls}>Contact <span aria-hidden>*</span></label>
                       <input {...FIELDS.submitListing.contact} id="f-contact" aria-label="Contact" type="text" inputMode="email" autoComplete="email" value={form.contact} onChange={set("contact")} onBlur={blurField("contact")} aria-invalid={Boolean(fieldErrors.contact)} aria-describedby={fieldErrors.contact ? "f-contact-error" : "f-contact-help"} placeholder="Email or @handle" className={inputCls} />
-                      {fieldErrors.contact ? fieldErrorEl("contact", "f-contact-error") : <p id="f-contact-help" className="mt-1.5 text-xs leading-relaxed text-[var(--dim)]">Only used to review your submission — never shown on the leaderboard.</p>}</div>
+                      {fieldErrors.contact ? fieldErrorEl("contact", "f-contact-error") : <p id="f-contact-help" className="mt-1.5 text-xs leading-relaxed text-[var(--dim)]">Only used to review your submission, never shown on the leaderboard.</p>}</div>
                   </fieldset>
                   <div className="rounded-xl border border-[var(--border)] bg-[var(--surface2)] p-4">
                     <p className="kicker text-[var(--dim)]">What happens next</p>
                     <ol className="mt-2.5 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--dim)]">
-                      <li><strong className="text-[var(--text)]">Pending review.</strong> Nothing changes on the public board yet — your {formKind === "claim" ? "claim" : "submission"} is saved as pending &amp; unverified.</li>
+                      <li><strong className="text-[var(--text)]">Pending review.</strong> Nothing changes on the public board yet, your {formKind === "claim" ? "claim" : "submission"} is saved as pending &amp; unverified.</li>
                       <li><strong className="text-[var(--text)]">We check and reach out.</strong> We review your proof and contact you at the email/handle above if anything's unclear. Contact and proof links are never published.</li>
                       <li>{formKind === "claim"
                         ? claimType === "remove"
@@ -1582,7 +1829,7 @@ export function App() {
                   {formError && <p role="alert" className="field-error text-sm font-bold">{formError}</p>}
                   {submitFallback && (
                     <div role="alert" className="rounded-xl border border-[var(--border-strong)] bg-[var(--amber-tint)] p-4">
-                      <p className="text-sm font-bold text-[var(--text)]">Send it another way — nothing has been saved yet.</p>
+                      <p className="text-sm font-bold text-[var(--text)]">Send it another way, nothing has been saved yet.</p>
                       <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">
                         Open a prefilled email with your {formKind === "claim" ? "claim" : "submission"}, or copy the text and send it to the Open Books Africa team however you reach them. Your form entries stay filled in above.
                       </p>
@@ -1612,10 +1859,10 @@ export function App() {
                   <ul className="mt-3 space-y-2">
                     {submissions.map((s) => (
                       <li key={s.id} className="rounded-xl border border-white/15 px-4 py-3 text-sm">
-                        <strong>{s.productName}</strong> <span style={{ color: "#d9c8ae" }}>· {s.maker} · {s.country} —</span>{" "}
+                        <strong>{s.productName}</strong> <span style={{ color: "#d9c8ae" }}>· {s.maker} · {s.country}</span>{" "}
                         <span className="font-mono-num font-semibold">{s.revenueFigure}</span>{" "}
                         <span style={{ color: "#d9c8ae" }}>({s.revenueType})</span>
-                        <span className="mt-0.5 block text-xs font-medium" style={{ color: "#c9a87c" }}>{s.kind === "claim" ? `Claim — ${claimTypeLabel(s.claimType)}` : "New submission"} · pending &amp; unverified · {new Date(s.createdAt).toLocaleDateString()}</span>
+                        <span className="mt-0.5 block text-xs font-medium" style={{ color: "#c9a87c" }}>{s.kind === "claim" ? `Claim, ${claimTypeLabel(s.claimType)}` : "New submission"} · pending &amp; unverified · {new Date(s.createdAt).toLocaleDateString()}</span>
                       </li>
                     ))}
                   </ul>
@@ -1624,7 +1871,7 @@ export function App() {
             </section>
           </Reveal>
 
-          <footer className="mt-14 border-t border-[var(--border)] pb-10 pt-6 text-center">
+          <footer className="mt-10 border-t border-[var(--border)] pb-8 pt-5 text-center">
             <div className="flex justify-center"><Brand /></div>
             <p className="font-serif-d mt-3 text-lg font-semibold">{TAGLINE}</p>
             <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-[var(--dim)]">
@@ -1632,6 +1879,7 @@ export function App() {
             </p>
             <nav aria-label="Footer" className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-bold">
               <a href="#leaderboard" className="inline-flex min-h-11 items-center hover:underline" style={{ color: "var(--accent-deep)" }}>Leaderboard</a>
+              <a href="#statistics" className="inline-flex min-h-11 items-center hover:underline" style={{ color: "var(--accent-deep)" }}>Statistics</a>
               <a href="#methodology" className="inline-flex min-h-11 items-center hover:underline" style={{ color: "var(--accent-deep)" }}>How to read these numbers</a>
               <a href="#submit" className="inline-flex min-h-11 items-center hover:underline" style={{ color: "var(--accent-deep)" }}>Submit / claim</a>
             </nav>
@@ -1682,10 +1930,10 @@ function ProductPage(props: {
       <SkipLink />
       <ScrollChrome />
       <SafeAreaTopScrim backgroundColor={props.theme === "dark" ? "#251a10" : "#faf7f1"} />
-      <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        <header className="pt-5">
-          <div className="flex items-center justify-between gap-3 pb-4">
-            <a href="?" onClick={goHome({})} aria-label="Open Books Africa — home" className="brand-link inline-flex min-h-11 items-center">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <header className="pt-4">
+          <div className="flex items-center justify-between gap-3 pb-3">
+            <a href="?" onClick={goHome({})} aria-label="Open Books Africa, home" className="brand-link inline-flex min-h-11 items-center">
               <Brand />
             </a>
             <div className="flex shrink-0 items-center gap-2">
@@ -1702,11 +1950,12 @@ function ProductPage(props: {
           <div className="rule-double" />
         </header>
         <main id="main" tabIndex={-1} className="page-in pb-4 outline-none">{children}</main>
-        <footer className="mt-14 border-t border-[var(--border)] pb-10 pt-6 text-center">
+        <footer className="mt-10 border-t border-[var(--border)] pb-8 pt-5 text-center">
           <div className="flex justify-center"><Brand /></div>
             <p className="font-serif-d mt-3 text-lg font-semibold">{TAGLINE}</p>
           <nav aria-label="Footer" className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-bold">
             <a href="?#leaderboard" onClick={goHome({ anchor: "leaderboard" })} className="inline-flex min-h-11 items-center hover:underline" style={{ color: "var(--accent-deep)" }}>Leaderboard</a>
+            <a href="?#statistics" onClick={goHome({ anchor: "statistics" })} className="inline-flex min-h-11 items-center hover:underline" style={{ color: "var(--accent-deep)" }}>Statistics</a>
             <a href="?#methodology" onClick={goHome({ anchor: "methodology" })} className="inline-flex min-h-11 items-center hover:underline" style={{ color: "var(--accent-deep)" }}>How to read these numbers</a>
             <a href="?#submit" onClick={goHome({ anchor: "submit" })} className="inline-flex min-h-11 items-center hover:underline" style={{ color: "var(--accent-deep)" }}>Submit / claim</a>
           </nav>
@@ -1744,7 +1993,7 @@ function ProductPage(props: {
     return shell(
       <div className="py-16 text-center">
         <p className="kicker text-[var(--dim)]">404 · Product not found</p>
-        <h1 ref={headingRef} tabIndex={-1} className="font-serif-d mt-3 text-4xl font-semibold tracking-tight outline-none">No product at “{props.slug}”.</h1>
+        <h1 ref={headingRef} tabIndex={-1} className="font-serif-d mt-3 break-words text-4xl font-semibold tracking-tight outline-none [overflow-wrap:anywhere]">No product at “{props.slug}”.</h1>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[var(--dim)]">
           It may have been renamed, or the link has a typo. The full board is one tap away.
         </p>
@@ -1760,8 +2009,8 @@ function ProductPage(props: {
 
   const flag = FLAGS[baseCountry(p.country)];
   const shareText = rank != null
-    ? `${p.name} — ${p.revenueFigure} ${shortType(p)}, ranked #${rank} on Open Books Africa: ${productUrl(p)}`
-    : `${p.name} — ${p.revenueFigure} ${shortType(p)} listed on Open Books Africa: ${productUrl(p)}`;
+    ? `${p.name}, ${p.revenueFigure} ${shortType(p)}, ranked #${rank} on Open Books Africa: ${productUrl(p)}`
+    : `${p.name}, ${p.revenueFigure} ${shortType(p)} listed on Open Books Africa: ${productUrl(p)}`;
   const copyLink = async () => {
     const path = productUrl(p);
     try {
@@ -1778,7 +2027,7 @@ function ProductPage(props: {
 
   return shell(
     <>
-      <nav aria-label="Breadcrumb" className="pt-6">
+      <nav aria-label="Breadcrumb" className="pt-3">
         <ol className="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-[var(--dim)]">
           <li>
             <a href="?#leaderboard" onClick={goHome({ anchor: "leaderboard" })} className="inline-flex min-h-11 items-center hover:underline" style={{ color: "var(--accent-deep)" }}>
@@ -1786,14 +2035,14 @@ function ProductPage(props: {
             </a>
           </li>
           <li aria-hidden><ChevronRight size={14} /></li>
-          <li aria-current="page" className="text-[var(--text)]">{p.name}</li>
+          <li aria-current="page" className="min-w-0 break-words text-[var(--text)] [overflow-wrap:anywhere]">{p.name}</li>
         </ol>
       </nav>
 
-      <section aria-label={`${p.name} overview`} className="pt-7">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-          <ProductLogo name={p.name} size="xl" />
-          <div className="min-w-0">
+      <section aria-label={`${p.name} overview`} className="pt-4">
+        <div className="flex items-start gap-4 sm:gap-5">
+          <ProductLogo name={p.name} size="lg" />
+          <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               {rank != null ? (
                 <span className="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold leading-4" style={{ color: "var(--accent-deep)", background: "var(--accent-tint)" }}>
@@ -1801,7 +2050,7 @@ function ProductPage(props: {
                 </span>
               ) : p.status === "provisional" ? (
                 <span className="inline-flex items-center rounded-full border border-dashed px-2.5 py-1 text-xs font-bold leading-4" style={{ color: "var(--amber)", borderColor: "var(--amber)", background: "var(--amber-tint)" }}>
-                  Provisional — not ranked
+                  Provisional, not ranked
                 </span>
               ) : (
                 <span className="inline-flex items-center rounded-full border border-[var(--border)] px-2.5 py-1 text-xs font-semibold leading-4 text-[var(--dim)]">
@@ -1818,8 +2067,8 @@ function ProductPage(props: {
                 </span>
               )}
             </div>
-            <h1 ref={headingRef} tabIndex={-1} className="font-serif-d display-serif mt-3 text-balance text-5xl font-semibold leading-[1.02] outline-none sm:text-6xl">{p.name}</h1>
-            <p className="mt-3 text-base leading-relaxed text-[var(--dim)]">
+            <h1 ref={headingRef} tabIndex={-1} className="font-serif-d display-serif mt-2.5 text-balance break-words text-4xl font-semibold leading-[1.04] outline-none [overflow-wrap:anywhere] sm:text-5xl">{p.name}</h1>
+            <p className="mt-2 text-[15px] leading-relaxed text-[var(--dim)]">
               by <span className="font-bold text-[var(--text)]">{p.maker}</span>
               <span className="block sm:inline"><span className="hidden sm:inline">{" · "}</span>
               <a href={`?country=${encodeURIComponent(baseCountry(p.country))}#leaderboard`}
@@ -1839,10 +2088,10 @@ function ProductPage(props: {
             </p>
           </div>
         </div>
-        <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-[var(--dim)]">{p.description}.</p>
-        <div className="mt-6 flex flex-wrap gap-2.5">
+        <p className="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-[var(--dim)]">{p.description}.</p>
+        <div className="mt-4 flex flex-wrap gap-2.5">
           {p.productUrl && (
-            <a href={p.productUrl} target="_blank" rel="noreferrer" className="btn-primary inline-flex min-h-11 items-center gap-1.5 rounded-full px-5 py-2.5 font-bold">
+            <a href={p.productUrl} target="_blank" rel="noreferrer" className="btn-primary inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-full px-5 py-2.5 text-center font-bold [overflow-wrap:anywhere]">
               Visit {p.name} <ArrowUpRight size={16} strokeWidth={2.8} />
             </a>
           )}
@@ -1857,11 +2106,11 @@ function ProductPage(props: {
         </div>
       </section>
 
-      <Reveal className="mt-10">
+      <Reveal className="mt-7 sm:mt-9">
         <section aria-label={`${p.name} revenue`} className="panel rounded-[10px] border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
           <p className="kicker text-[var(--dim)]">Revenue, in public</p>
           <div className="mt-3 flex flex-wrap items-end gap-x-4 gap-y-2">
-            <span className="font-serif-d display-serif ledger-figure text-6xl font-semibold leading-none sm:text-7xl">{p.revenueFigure}</span>
+            <span className="font-serif-d display-serif ledger-figure min-w-0 break-words text-5xl font-semibold leading-none sm:text-6xl">{p.revenueFigure}</span>
             <span className="pb-1.5 text-base font-medium text-[var(--dim)]">{p.currency}</span>
           </div>
           <p className="mt-3 text-base font-medium">
@@ -1879,7 +2128,7 @@ function ProductPage(props: {
           </div>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--dim)]">
             {TRUST_EXPLAINER[p.trustLabel]}
-            {p.status === "provisional" && p.trustLabel !== "Provisional" ? " This listing is provisional — stale, undated, conflicting, or awaiting maker confirmation, so it isn't ranked." : ""}
+            {p.status === "provisional" && p.trustLabel !== "Provisional" ? " This listing is provisional, stale, undated, conflicting, or awaiting maker confirmation, so it isn't ranked." : ""}
             {" "}Figures are date-stamped public claims, not live data.
           </p>
           <a href={p.sourceUrl} target="_blank" rel="noreferrer"
@@ -1889,14 +2138,14 @@ function ProductPage(props: {
         </section>
       </Reveal>
 
-      <Reveal className="mt-12">
+      <Reveal className="mt-8 sm:mt-10">
         <BadgeSection p={p} rank={rank} onClaim={props.onClaim} />
       </Reveal>
 
-      <Reveal className="mt-12">
+      <Reveal className="mt-8 sm:mt-10">
         <section aria-label={`About ${p.name}`}>
-          <h2 className="font-serif-d text-3xl font-semibold tracking-tight">About {p.name}</h2>
-          <dl className="mt-5 grid gap-x-10 sm:grid-cols-2">
+          <h2 className="font-serif-d break-words text-[1.65rem] font-semibold leading-tight tracking-tight [overflow-wrap:anywhere] sm:text-[2rem]">About {p.name}</h2>
+          <dl className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-x-10 sm:grid-cols-2">
             {([
               ["Maker", p.maker],
               ["Country", `${flag ? flag + " " : ""}${p.country}${isDiaspora(p.country) ? " · African diaspora" : ""}`],
@@ -1904,21 +2153,21 @@ function ProductPage(props: {
               ["Team", p.team], ["Payment provider", p.paymentProvider],
               ["Contact", p.contact], ["Note", p.notes],
             ] as [string, string][]).filter(([, v]) => v && v !== "Unknown").map(([k, v]) => (
-              <div key={k} className="flex gap-3 border-b border-[var(--border)] py-3.5 text-sm">
+              <div key={k} className="flex min-w-0 gap-3 border-b border-[var(--border)] py-2.5 text-sm">
                 <dt className="w-32 shrink-0 font-bold text-[var(--dim)]">{k}</dt>
-                <dd className="min-w-0 break-words font-medium">{v}</dd>
+                <dd className="min-w-0 break-words font-medium [overflow-wrap:anywhere]">{v}</dd>
               </div>
             ))}
           </dl>
         </section>
       </Reveal>
 
-      <Reveal className="mt-12">
+      <Reveal className="mt-8 sm:mt-10">
         <section aria-label={`Share ${p.name}`}>
-          <h2 className="font-serif-d flex items-center gap-2.5 text-3xl font-semibold tracking-tight">
+          <h2 className="font-serif-d flex items-center gap-2.5 text-[1.65rem] font-semibold leading-tight tracking-tight sm:text-[2rem]">
             <Share2 size={24} style={{ color: "var(--accent-deep)" }} /> Share this page
           </h2>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-[var(--dim)]">“{shareText}”</p>
+          <p className="mt-2 max-w-xl break-words text-sm leading-relaxed text-[var(--dim)] [overflow-wrap:anywhere]">“{shareText}”</p>
           <div className="mt-4 flex flex-wrap items-center gap-2.5">
             <button type="button" onClick={copyLink} className={shareBtn} aria-label={`Copy link to ${p.name} page`}>
               {copied ? <Check size={15} strokeWidth={3} /> : <Link2 size={15} strokeWidth={2.6} />}
@@ -1935,20 +2184,20 @@ function ProductPage(props: {
               aria-label={`Share ${p.name} on LinkedIn`}>LinkedIn</a>
           </div>
           <p aria-live="polite" className="sr-only">{copied ? `Link copied: ${productUrl(p)}` : ""}</p>
-          <p className="mt-3 text-xs leading-relaxed text-[var(--dim)]">
+          <p className="mt-3 break-words text-xs leading-relaxed text-[var(--dim)] [overflow-wrap:anywhere]">
             Copy link copies the full public address of this page ({productUrl(p)}).
           </p>
         </section>
       </Reveal>
 
       {related.length > 0 && (
-        <Reveal className="mt-12">
+        <Reveal className="mt-8 sm:mt-10">
           <section aria-label="Related products">
             <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-              <h2 className="font-serif-d text-3xl font-semibold tracking-tight">Related products</h2>
+              <h2 className="font-serif-d text-[1.65rem] font-semibold leading-tight tracking-tight sm:text-[2rem]">Related products</h2>
               <p className="text-sm text-[var(--dim)]">More from {baseCountry(p.country)} and {p.category}.</p>
             </div>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
               {related.map((r, ri) => {
                 const rRank = props.rankOf.get(r.id);
                 const rFlag = FLAGS[baseCountry(r.country)];
@@ -1956,7 +2205,7 @@ function ProductPage(props: {
                   <Reveal key={r.id} delay={ri * 80} className="h-full">
                   <a href={productPath(r)} onClick={goProduct(r)} data-product-slug={slugify(r.name)}
                     aria-label={`View ${r.name} revenue page${rRank != null ? `, ranked number ${rRank} overall` : ""}`}
-                    className="podium-card flex h-full items-start gap-3.5 rounded-md border border-[var(--border)] bg-[var(--surface)] p-4 text-left">
+                    className="podium-card flex h-full items-start gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3.5 text-left">
                     <ProductLogo name={r.name} />
                     <span className="min-w-0 flex-1">
                       <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -1970,7 +2219,7 @@ function ProductPage(props: {
                         {r.maker} · {rFlag ? `${rFlag} ` : ""}{r.country} · {r.category}
                       </span>
                     </span>
-                    <span className="shrink-0 text-right">
+                    <span className="min-w-0 max-w-[40%] shrink text-right">
                       <span className="font-mono-num block break-words text-[15px] font-semibold leading-6">{r.revenueFigure}</span>
                       <span className="block text-xs leading-4 text-[var(--dim)]">{shortType(r)}</span>
                     </span>
@@ -1983,11 +2232,11 @@ function ProductPage(props: {
         </Reveal>
       )}
 
-      <nav aria-label="Rank navigation" className="mt-12 grid grid-cols-2 gap-3">
+      <nav aria-label="Rank navigation" className="mt-8 grid grid-cols-2 gap-2.5 sm:mt-10">
         {prev ? (
           <a href={productPath(prev)} onClick={goProduct(prev)} data-product-slug={slugify(prev.name)}
             aria-label={`Previous: ${prev.name}${props.rankOf.get(prev.id) != null ? `, ranked number ${props.rankOf.get(prev.id)}` : ""}`}
-            className="podium-card rounded-md border border-[var(--border)] bg-[var(--surface)] p-4 text-left">
+            className="podium-card rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3.5 text-left">
             <span className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide text-[var(--dim)] sm:text-xs">
               <ArrowLeft size={13} strokeWidth={2.8} className="nav-arrow-l" /> {props.rankOf.get(prev.id) != null ? `#${props.rankOf.get(prev.id)} · Higher ranked` : "Previous listing"}
             </span>
@@ -1995,7 +2244,7 @@ function ProductPage(props: {
               <ProductLogo name={prev.name} />
               <span className="min-w-0">
                 <span className="block break-words font-bold leading-5">{prev.name}</span>
-                <span className="font-mono-num block text-sm font-semibold text-[var(--dim)]">{prev.revenueFigure} {shortType(prev)}</span>
+                <span className="font-mono-num block break-words text-sm font-semibold text-[var(--dim)]">{prev.revenueFigure} {shortType(prev)}</span>
               </span>
             </span>
           </a>
@@ -2003,14 +2252,14 @@ function ProductPage(props: {
         {next && (
           <a href={productPath(next)} onClick={goProduct(next)} data-product-slug={slugify(next.name)}
             aria-label={`Next: ${next.name}${props.rankOf.get(next.id) != null ? `, ranked number ${props.rankOf.get(next.id)}` : ""}`}
-            className="podium-card rounded-md border border-[var(--border)] bg-[var(--surface)] p-4 text-right">
+            className="podium-card rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3.5 text-right">
             <span className="flex items-center justify-end gap-1 text-[11px] font-bold uppercase tracking-wide text-[var(--dim)] sm:text-xs">
               {props.rankOf.get(next.id) != null ? `#${props.rankOf.get(next.id)} · Next ranked` : "Next listing"} <ArrowRight size={13} strokeWidth={2.8} className="nav-arrow-r" />
             </span>
             <span className="mt-2 flex items-center justify-end gap-2.5">
               <span className="min-w-0">
                 <span className="block break-words font-bold leading-5">{next.name}</span>
-                <span className="font-mono-num block text-sm font-semibold text-[var(--dim)]">{next.revenueFigure} {shortType(next)}</span>
+                <span className="font-mono-num block break-words text-sm font-semibold text-[var(--dim)]">{next.revenueFigure} {shortType(next)}</span>
               </span>
               <ProductLogo name={next.name} />
             </span>

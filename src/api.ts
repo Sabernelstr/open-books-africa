@@ -54,7 +54,7 @@ export const api = {
       ok?: boolean; id?: number; code?: string; error?: string;
     };
     if (res.ok && data.ok) return { id: data.id ?? 0 };
-    if (res.status === 503 || res.status === 404 || res.status === 405 || res.status >= 500 || data.code === "storage_unavailable") {
+    if (res.status === 503 || res.status === 429 || res.status === 404 || res.status === 405 || res.status >= 500 || data.code === "storage_unavailable") {
       throw new Error("storage_unavailable: submission storage is not configured");
     }
     throw new Error(data.error || "Couldn't save. Check the fields and try again.");
